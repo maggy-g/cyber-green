@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER-GREEN, When Hackers Target the Environment</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4faf4;
+    --surface: #ffffff;
+    --surface2: #eaf5ea;
+    --border: #a8d4a8;
+    --water: #2e8b57;
+    --water-dim: #c8e8d0;
+    --danger: #c0000a;
+    --danger-dim: #fde8e8;
+    --warning: #b84f00;
+    --safe: #1a6b3a;
+    --safe-dim: #d0eedd;
+    --accent: #2e8b57;
+    --earth: #7a5230;
+    --sky: #4a9eca;
+    --text: #1a2e1a;
+    --text-dim: #4a6e4a;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow', sans-serif;
+    --cond: 'Barlow Condensed', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* === SCANLINE OVERLAY, removed for light theme === */
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 56px;
+    box-shadow: 0 2px 16px rgba(30,100,40,0.10);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--water);
+    letter-spacing: 0.1em;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-logo span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--water);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  nav a {
+    font-family: var(--cond);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0 1.2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* === SECTIONS === */
+  section {
+    display: none;
+    min-height: 100vh;
+    padding-top: 56px;
+  }
+
+  section.active { display: block; }
+
+  /* === HERO === */
+  #home {
+    position: relative;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    overflow: hidden;
+    background: #1e6b2e;
+    color: #fff;
+    min-height: 100vh;
+    padding-bottom: 220px;
+  }
+
+  #home.active {
+    display: flex;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+  }
+
+  .hero-bottom {
+    display: contents;
+  }
+
+  .hero-left, .hero-right {
+    display: contents;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--cond);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--cond);
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title .highlight {
+    color: #6ee89a;
+    display: block;
+    text-shadow: 0 0 40px rgba(125,211,252,0.5);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.88);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: row;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat {
+    text-align: center;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .stat-num {
+    font-family: var(--cond);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #c8f5ce;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--cond);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .btn {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 2rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: #fff;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #eafaf0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === FLOWING WATER ANIMATION === */
+  .water-flow {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .water-flow svg {
+    width: 200%;
+    animation: flowWave 8s linear infinite;
+  }
+
+  @keyframes flowWave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* === PAGE CONTENT === */
+  .page-header {
+    padding: 4rem 2rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .page-label {
+    font-family: var(--cond);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title {
+    font-family: var(--cond);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .page-desc {
+    margin-top: 0.75rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+  }
+
+  /* === THREAT OVERVIEW === */
+  .threat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 4rem;
+  }
+
+  .threat-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+
+  .threat-card:hover {
+    background: var(--surface2);
+  }
+
+  .threat-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .threat-title {
+    font-family: var(--cond);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--water);
+    margin-bottom: 0.75rem;
+  }
+
+  .threat-body {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+
+  /* === VULNERABILITY BAR === */
+  .vuln-section {
+    margin-bottom: 4rem;
+  }
+
+  .vuln-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .vuln-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .vuln-row:hover {
+    border-left-color: var(--danger);
+    background: var(--danger-dim);
+  }
+
+  .vuln-name {
+    font-family: var(--cond);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    min-width: 200px;
+    color: var(--text);
+  }
+
+  .vuln-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .vuln-bar-fill {
+    height: 100%;
+    background: var(--danger);
+    border-radius: 4px;
+    animation: barGrow 1.5s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes barGrow {
+    to { transform: scaleX(1); }
+  }
+
+  .vuln-pct {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--danger);
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* === INCIDENTS / TIMELINE === */
+  #incidents .container {
+    padding-bottom: 3rem;
+  }
+
+  .incident-filter {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: var(--cond);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .incident-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .incident-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .incident-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--danger);
+  }
+
+  .incident-card:hover {
+    border-color: var(--danger);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(180,0,0,0.12);
+  }
+
+  .incident-year {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+  }
+
+  .incident-title {
+    font-family: var(--cond);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .incident-location {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--water);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .incident-body {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .incident-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  .tag.red { border-color: #f9a8a8; background: #fff0f0; color: var(--danger); }
+  .tag.blue { border-color: #bfdbfe; background: #eff8ff; color: var(--water); }
+  .tag.orange { border-color: #fed7aa; background: #fff7ed; color: var(--warning); }
+
+  .simulate-btn {
+    margin-top: 1rem;
+    width: 100%;
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.65rem;
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .simulate-btn.show { display: block; }
+
+  .simulate-btn:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* === SIMULATION PAGE === */
+  #simulation {
+    display: none;
+  }
+
+  #simulation.active {
+    display: block;
+  }
+
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .sim-layout { grid-template-columns: 1fr; }
+  }
+
+  .sim-landscape {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+  }
+
+  .sim-landscape svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* LED glow classes applied via JS */
+  .led-facility { transition: all 0.5s; }
+  .led-river { transition: all 0.5s; }
+  .led-vegetation { transition: all 0.5s; }
+  .led-city { transition: all 0.5s; }
+  .led-animals { transition: all 0.5s; }
+
+  .led-off { opacity: 0; }
+  .led-blue { opacity: 1; filter: drop-shadow(0 0 12px #00a8e8) drop-shadow(0 0 25px #00a8e8); }
+  .led-red { opacity: 1; filter: drop-shadow(0 0 12px #ff2d2d) drop-shadow(0 0 25px #ff2d2d); }
+  .led-flash {
+    animation: ledFlash 0.4s infinite;
+  }
+
+  @keyframes ledFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .led-pulse {
+    animation: ledPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes ledPulse {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+    50% { opacity: 0.7; filter: drop-shadow(0 0 20px currentColor); }
+  }
+
+  .sim-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sim-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+  }
+
+  .sim-select-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .sim-dropdown {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .sim-dropdown:focus {
+    border-color: var(--water);
+  }
+
+  .sim-status {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  .sim-status-title {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--water);
+    margin-bottom: 0.75rem;
+  }
+
+  .status-line {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 0.4rem;
+    color: var(--text-dim);
+    transition: color 0.3s;
+  }
+
+  .status-line.active-step {
+    color: var(--warning);
+  }
+
+  .status-line.done-step {
+    color: var(--safe);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    margin-top: 6px;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .status-line.active-step .status-dot { background: var(--warning); animation: pulse-dot 0.8s infinite; }
+  .status-line.done-step .status-dot { background: var(--safe); }
+
+  .sim-buttons {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+  }
+
+  .sim-btn-title {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .physical-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .phys-btn {
+    padding: 0.75rem;
+    border: none;
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phys-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .phys-btn:hover::after { opacity: 1; }
+  .phys-btn:active { transform: scale(0.97); }
+
+  .phys-btn.blue { background: #1565c0; color: #fff; }
+  .phys-btn.green { background: #1b5e20; color: #fff; }
+  .phys-btn.red { background: #b71c1c; color: #fff; }
+  .phys-btn.yellow { background: #e65100; color: #fff; }
+
+  .sim-controls {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .sim-run-btn {
+    flex: 1;
+    padding: 1rem;
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .sim-run-btn:hover { background: #ff4444; transform: translateY(-1px); }
+  .sim-run-btn:disabled { background: var(--border); cursor: not-allowed; transform: none; }
+
+  .sim-reset-btn {
+    padding: 1rem 1.5rem;
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .sim-reset-btn:hover { border-color: var(--text-dim); color: var(--text); }
+
+  /* Impact popup */
+  .impact-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(3,11,20,0.85);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .impact-popup.show { display: flex; }
+
+  .impact-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    max-width: 580px;
+    width: 100%;
+    padding: 2.5rem;
+    padding-top: 4.5rem;
+    position: relative;
+    animation: modalIn 0.3s ease-out;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .impact-modal-accent {
+    height: 3px;
+    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .impact-modal-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .impact-modal-title {
+    font-family: var(--cond);
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .impact-modal-body {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .impact-modal-facts {
+    border: 1px solid var(--border);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--bg);
+  }
+
+  .impact-fact {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .impact-fact:last-child { border-bottom: none; }
+  .impact-fact strong { color: var(--warning); }
+
+  .impact-close {
+    display: block;
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+  }
+
+  .impact-close:hover { border-color: var(--text-dim); color: var(--text); }
+
+  /* === TAKE ACTION === */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .action-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--water), var(--safe));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .action-card:hover::after { transform: scaleX(1); }
+
+  .action-number {
+    font-family: var(--mono);
+    font-size: 3rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .action-title {
+    font-family: var(--cond);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 0.75rem;
+  }
+
+  .action-body {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .letter-template {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--water);
+    padding: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin-bottom: 1rem;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .copy-btn {
+    font-family: var(--cond);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.25rem;
+    background: transparent;
+    border: 1px solid var(--water);
+    color: var(--water);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: var(--water); color: #fff; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--water-dim); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    nav a { padding: 0 0.6rem; font-size: 0.7rem; }
+    .hero-stats { gap: 1.5rem; }
+    .physical-buttons { grid-template-columns: 1fr; }
+  }
+
+  /* === ABOUT SECTION === */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .about-layout { grid-template-columns: 1fr; }
+  }
+
+  .about-text h2 {
+    font-family: var(--cond);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .about-text p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .epa-stat-box {
+    background: var(--danger-dim);
+    border: 1px solid var(--danger);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .epa-big {
+    font-family: var(--cond);
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--danger);
+    line-height: 1;
+    display: block;
+  }
+
+  .epa-caption {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text);
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+    padding-left: 1rem;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.5rem;
+    top: 6px;
+    width: 7px; height: 7px;
+    background: var(--danger);
+    border-radius: 50%;
+  }
+
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--danger);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.2rem;
+  }
+
+  .tl-title {
+    font-family: var(--cond);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-body {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* === ACCESSIBILITY TOOLBAR === */
+  .a11y-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
+    margin-left: 0.5rem;
+  }
+
+  .a11y-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .a11y-btn:hover { border-color: var(--water); color: var(--water); }
+  .a11y-btn.active { border-color: var(--safe); color: var(--safe); background: rgba(0,229,160,0.08); }
+
+  .plain-toggle { font-size: 0.65rem; }
+
+  /* === HIGH CONTRAST MODE === */
+  body.high-contrast {
+    --bg: #071a0a;
+    --surface: #0d2610;
+    --surface2: #122e15;
+    --border: #2a6b2a;
+    --text: #e8f5e8;
+    --text-dim: #a8cfa8;
+    --water: #5ad98a;
+    --water-dim: #1a4a20;
+    --safe: #5ad98a;
+    --safe-dim: #1a4a20;
+    --danger: #ff7070;
+    --danger-dim: #3a0a0a;
+    --warning: #ffd060;
+    --accent: #5ad98a;
+  }
+
+  body.high-contrast #home {
+    background: linear-gradient(160deg, #0d2e12 0%, #071a0a 100%) !important;
+  }
+
+  body.high-contrast .hero-title {
+    color: #e8f5e8 !important;
+  }
+
+  body.high-contrast .hero-title .highlight {
+    color: #5ad98a !important;
+  }
+
+  body.high-contrast .stat-num {
+    color: #5ad98a !important;
+  }
+
+  body.high-contrast nav {
+    background: rgba(7,26,10,0.97) !important;
+    border-bottom-color: var(--border) !important;
+  }
+
+  body.high-contrast nav a {
+    color: #a8cfa8 !important;
+  }
+
+  body.high-contrast nav a:hover,
+  body.high-contrast nav a.active {
+    color: #5ad98a !important;
+    border-bottom-color: #5ad98a !important;
+  }
+
+  body.high-contrast .page-title {
+    color: #e8f5e8 !important;
+  }
+
+  body.high-contrast .incident-title,
+  body.high-contrast .threat-title,
+  body.high-contrast .tl-title,
+  body.high-contrast .action-title,
+  body.high-contrast .pit-card-title {
+    color: #e8f5e8 !important;
+  }
+
+  body.high-contrast body::before { display: none; }
+
+  /* === PLAIN LANGUAGE MODE === */
+  .plain-hidden { display: none !important; }
+  .plain-only { display: none; }
+  body.plain-mode .plain-only { display: block; }
+  body.plain-mode span.plain-only { display: inline; }
+  body.plain-mode .plain-hide { display: none !important; }
+  body.plain-mode span.plain-hide { display: none !important; }
+
+  /* === PIT PAGE === */
+  .pit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .pit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pit-card-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .pit-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pit-card-title {
+    font-family: var(--cond);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .pit-card-body {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .pit-card-list {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+
+  .pit-card-list li { margin-bottom: 0.2rem; }
+
+  .pit-discipline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .pit-discipline {
+    background: var(--surface);
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .pit-discipline-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .pit-discipline-name {
+    font-family: var(--cond);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 0.3rem;
+  }
+
+  .pit-discipline-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .ethics-risk-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border-left: 3px solid var(--warning);
+    margin-bottom: 0.75rem;
+  }
+
+  .ethics-risk-label {
+    font-family: var(--cond);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--warning);
+    min-width: 130px;
+    flex-shrink: 0;
+  }
+
+  .ethics-risk-body {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .ethics-mitigation {
+    font-size: 0.8rem;
+    color: var(--safe);
+    margin-top: 0.3rem;
+  }
+
+  .ethics-mitigation::before { content: "→ Mitigation: "; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span></span> CYBER-GREEN</div>
+  <a href="javascript:void(0)" data-section="home" class="active" id="nav-home">Overview</a>
+  <a href="javascript:void(0)" data-section="threat" id="nav-threat">How It Happens</a>
+  <a href="javascript:void(0)" data-section="incidents" id="nav-incidents">Incidents</a>
+  <a href="javascript:void(0)" data-section="simulation" id="nav-simulation">Simulate</a>
+  <a href="javascript:void(0)" data-section="action" id="nav-action">Take Action</a>
+  <div class="a11y-bar">
+    <button class="a11y-btn" id="btn-contrast" title="Toggle high contrast mode" aria-label="Toggle high contrast">◑</button>
+    <button class="a11y-btn" id="btn-font-down" title="Decrease text size" aria-label="Decrease font size">A-</button>
+    <button class="a11y-btn" id="btn-font-up" title="Increase text size" aria-label="Increase font size">A+</button>
+    <button class="a11y-btn plain-toggle" class="a11y-btn plain-toggle" title="Switch to plain language" aria-label="Toggle plain language mode" id="plain-btn">📖 Plain Language</button>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="active">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-bottom">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Pipelines · Power Grids · Water Plants · Dams · And the ecosystems that depend on them</div>
+        <h1 class="hero-title">
+          When Nature<br>
+          <span class="highlight">Gets Hacked</span>
+        </h1>
+        <p class="hero-sub plain-hide">
+          Hackers have attacked water treatment plants, fuel pipelines, power grids, and dams, causing real environmental damage that most people never hear about.
+          Explore the incidents, understand the impacts, and learn what you can do to make a difference.
+        </p>
+        <p class="hero-sub plain-only">
+          Hackers are breaking into the computer systems that control our water, electricity, and fuel. When they succeed, it can hurt people and damage nature. This site shows you what happened and what you can do about it.
+        </p>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">70%</span>
+            <span class="stat-label">U.S. water systems with<br>critical vulnerabilities</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">14+</span>
+            <span class="stat-label">Documented environmental<br>infrastructure attacks</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">225K</span>
+            <span class="stat-label">People lost power in<br>Ukraine grid hack, 2015</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-buttons">
+      <a href="javascript:void(0)" class="btn btn-primary" data-section="simulation">▶ Run Simulation</a>
+      <a href="javascript:void(0)" class="btn btn-ghost" data-section="incidents">View Incidents</a>
+    </div>
+  </div>
+  <!-- ECO SCENE -->
+  <div style="position:absolute;bottom:0;left:0;right:0;pointer-events:none;z-index:1;">
+    <svg viewBox="0 0 1440 230" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:230px;">
+      <defs>
+        <!-- Hills blend into the hero background greens -->
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e6b2e"/>
+          <stop offset="100%" stop-color="#145220"/>
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#257832"/>
+          <stop offset="100%" stop-color="#1a5e28"/>
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2e8b3a"/>
+          <stop offset="100%" stop-color="#1e6b2e"/>
+        </linearGradient>
+        <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e6b2e" stop-opacity="1"/>
+          <stop offset="80%" stop-color="#1e6b2e" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Back hill -->
+      <path d="M0,155 Q200,105 420,140 Q640,175 860,120 Q1080,70 1280,120 Q1380,148 1440,138 L1440,230 L0,230 Z" fill="url(#hillBack)"/>
+      <!-- Mid hill -->
+      <path d="M0,178 Q220,138 460,168 Q700,198 900,158 Q1100,120 1300,158 Q1390,178 1440,165 L1440,230 L0,230 Z" fill="url(#hillMid)"/>
+      <!-- Front hill -->
+      <path d="M0,200 Q260,172 520,198 Q780,224 1020,192 Q1200,165 1440,188 L1440,230 L0,230 Z" fill="url(#hillFront)"/>
+
+      <!-- ===== TREES (left cluster) ===== -->
+      <!-- pine tall -->
+      <rect x="54" y="128" width="5" height="60" fill="#145220"/>
+      <polygon points="56,68 75,130 37,130" fill="#1a6b2e"/>
+      <polygon points="56,88 77,133 35,133" fill="#1e7a32"/>
+      <polygon points="56,108 79,136 33,136" fill="#257838"/>
+      <!-- pine mid -->
+      <rect x="90" y="138" width="4" height="52" fill="#145220"/>
+      <polygon points="92,84 108,140 76,140" fill="#1a6b2e"/>
+      <polygon points="92,102 110,143 74,143" fill="#1e7a32"/>
+      <polygon points="92,120 112,146 72,146" fill="#257838"/>
+      <!-- round tree -->
+      <rect x="124" y="152" width="5" height="38" fill="#145220"/>
+      <ellipse cx="126" cy="138" rx="20" ry="18" fill="#1a6b2e"/>
+      <ellipse cx="118" cy="144" rx="14" ry="12" fill="#1e7a32"/>
+      <ellipse cx="134" cy="142" rx="15" ry="13" fill="#257838"/>
+      <!-- small bush -->
+      <ellipse cx="152" cy="162" rx="11" ry="7" fill="#1e7a32"/>
+      <ellipse cx="163" cy="164" rx="8" ry="6" fill="#1a6b2e"/>
+
+      <!-- ===== WATER TREATMENT FACILITY (left-center) ===== -->
+      <!-- main building -->
+      <rect x="220" y="152" width="55" height="48" fill="#2a5a2a" opacity="0.9"/>
+      <!-- roof -->
+      <polygon points="216,152 247,138 282,152" fill="#1e4a1e"/>
+      <!-- tanks (circular) -->
+      <ellipse cx="235" cy="152" rx="12" ry="5" fill="#1a6b2e"/>
+      <rect x="223" y="152" width="24" height="22" fill="#1a5a1a"/>
+      <ellipse cx="235" cy="174" rx="12" ry="5" fill="#145220"/>
+      <ellipse cx="264" cy="152" rx="11" ry="4" fill="#1a6b2e"/>
+      <rect x="253" y="152" width="22" height="20" fill="#1a5a1a"/>
+      <ellipse cx="264" cy="172" rx="11" ry="4" fill="#145220"/>
+      <!-- pipes -->
+      <rect x="233" y="174" width="3" height="26" fill="#257838"/>
+      <rect x="262" y="172" width="3" height="28" fill="#257838"/>
+      <!-- small chimney/vent -->
+      <rect x="252" y="138" width="5" height="14" fill="#1e4a1e"/>
+      <rect x="260" y="142" width="4" height="10" fill="#1e4a1e"/>
+      <!-- label line (subtle) -->
+      <rect x="222" y="155" width="53" height="1" fill="#257838" opacity="0.4"/>
+
+      <!-- ===== TREES (between facility and city) ===== -->
+      <rect x="330" y="155" width="4" height="45" fill="#145220"/>
+      <polygon points="332,110 348,157 316,157" fill="#1a6b2e"/>
+      <polygon points="332,128 350,160 314,160" fill="#1e7a32"/>
+      <rect x="358" y="162" width="4" height="38" fill="#145220"/>
+      <ellipse cx="360" cy="150" rx="16" ry="14" fill="#1a6b2e"/>
+      <ellipse cx="352" cy="157" rx="11" ry="10" fill="#1e7a32"/>
+      <ellipse cx="368" cy="155" rx="12" ry="10" fill="#257838"/>
+
+      <!-- ===== CITY (right side) ===== -->
+      <!-- buildings - same green family, slightly lighter -->
+      <rect x="920" y="130" width="34" height="90" fill="#2a6b2a" opacity="0.85"/>
+      <rect x="962" y="148" width="28" height="72" fill="#236023" opacity="0.85"/>
+      <rect x="998" y="115" width="42" height="105" fill="#2a6b2a" opacity="0.9"/>
+      <rect x="1048" y="135" width="30" height="85" fill="#257825" opacity="0.85"/>
+      <rect x="1086" y="150" width="24" height="70" fill="#236023" opacity="0.8"/>
+      <rect x="1118" y="138" width="36" height="82" fill="#2a6b2a" opacity="0.85"/>
+      <rect x="1162" y="155" width="22" height="65" fill="#236023" opacity="0.8"/>
+      <!-- rooftop green accents -->
+      <rect x="920" y="130" width="34" height="4" fill="#3aad5a" opacity="0.6"/>
+      <rect x="998" y="115" width="42" height="4" fill="#3aad5a" opacity="0.6"/>
+      <rect x="1118" y="138" width="36" height="4" fill="#3aad5a" opacity="0.6"/>
+      <!-- windows - soft light -->
+      <rect x="926" y="140" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.55"/>
+      <rect x="937" y="140" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.5"/>
+      <rect x="926" y="153" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.5"/>
+      <rect x="937" y="153" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.55"/>
+      <rect x="1004" y="124" width="8" height="7" rx="1" fill="#c8f0d8" opacity="0.6"/>
+      <rect x="1016" y="124" width="8" height="7" rx="1" fill="#c8f0d8" opacity="0.55"/>
+      <rect x="1028" y="124" width="8" height="7" rx="1" fill="#c8f0d8" opacity="0.5"/>
+      <rect x="1004" y="138" width="8" height="7" rx="1" fill="#c8f0d8" opacity="0.55"/>
+      <rect x="1016" y="138" width="8" height="7" rx="1" fill="#c8f0d8" opacity="0.5"/>
+      <rect x="1124" y="147" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.55"/>
+      <rect x="1135" y="147" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.5"/>
+      <rect x="1124" y="158" width="7" height="6" rx="1" fill="#c8f0d8" opacity="0.5"/>
+      <!-- city trees -->
+      <rect x="908" y="186" width="4" height="34" fill="#145220"/>
+      <ellipse cx="910" cy="178" rx="13" ry="11" fill="#1e7a32"/>
+      <rect x="1196" y="188" width="4" height="32" fill="#145220"/>
+      <ellipse cx="1198" cy="180" rx="12" ry="10" fill="#257838"/>
+
+      <!-- ===== TREES (right cluster) ===== -->
+      <rect x="1270" y="140" width="5" height="60" fill="#145220"/>
+      <polygon points="1272,82 1292,142 1252,142" fill="#1a6b2e"/>
+      <polygon points="1272,102 1294,145 1250,145" fill="#1e7a32"/>
+      <polygon points="1272,122 1296,148 1248,148" fill="#257838"/>
+      <rect x="1308" y="148" width="4" height="52" fill="#145220"/>
+      <polygon points="1310,96 1326,150 1294,150" fill="#1a6b2e"/>
+      <polygon points="1310,114 1328,153 1292,153" fill="#1e7a32"/>
+      <ellipse cx="1348" cy="158" rx="16" ry="14" fill="#1a6b2e"/>
+      <ellipse cx="1340" cy="164" rx="11" ry="10" fill="#1e7a32"/>
+      <rect x="1346" y="170" width="4" height="30" fill="#145220"/>
+
+      <!-- ===== BIRDS ===== -->
+
+
+      <!-- Fade top edge to blend into hero bg -->
+      <rect width="1440" height="45" fill="url(#fadeTop)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== THREATS ===== -->
+<section id="threat">
+  <div class="page-header">
+    <div class="page-label">How does this happen?</div>
+    <h1 class="page-title">Vulnerabilities &amp;<br>Attack Methods</h1>
+    <p class="page-desc plain-hide">Water plants, pipelines, power grids, and dams all run on networked computers. That connectivity makes them efficient, and exploitable. Here's how attackers get in and what the environmental fallout looks like.</p>
+    <p class="page-desc plain-only">Water plants, power lines, and pipelines all use computers to work. Those computers can be hacked. When they are, it can hurt people and damage rivers, forests, and wildlife. Here are the most common ways hackers break in.</p>
+  </div>
+  <div class="container">
+
+    <div class="threat-grid">
+      <div class="threat-card">
+        <div class="threat-title">Ransomware</div>
+        <div class="threat-body plain-hide">Hackers lock up a facility's computer systems and demand money to restore access. While locked out, workers must manually control chemical levels and pumps, which is slow, risky, and exhausting.</div>
+        <div class="threat-body plain-only">Hackers use a virus to lock all of a water plant's computers. Then they demand money to unlock them. Until then, workers have to control everything by hand, which is much slower and more dangerous.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">Unauthorized Remote Access</div>
+        <div class="threat-body plain-hide">Using weak or default passwords, attackers log into a plant's control systems from anywhere in the world. Once in, they can change chemical levels, silence alarms, or shut off pumps.</div>
+        <div class="threat-body plain-only">Many water plants use simple passwords that are easy to guess, like "1234" or "admin." Hackers use these to log in from anywhere in the world, then mess with the controls, like turning off pumps or changing the chemicals in the water.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">IoT &amp; Sensor Exploitation</div>
+        <div class="threat-body plain-hide">Smart water sensors are often poorly secured. Hackers can take them over and send fake readings, so operators think everything is fine while something dangerous is actually happening.</div>
+        <div class="threat-body plain-only">Water plants use small electronic sensors to check if the water is safe. These sensors often have weak security. A hacker can take control of them and make them send fake "everything is fine" messages, hiding a real problem.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">SCADA / PLC Manipulation</div>
+        <div class="threat-body plain-hide">SCADA systems and PLCs are the "brain" of a water plant. If a hacker reaches them, they can directly control physical things: opening a valve, changing a chemical dose, or triggering an overflow.</div>
+        <div class="threat-body plain-only">SCADA and PLCs are like the brain of a water plant. They control things like valves, pipes, and chemical doses. If a hacker gets into these systems, they can physically change what the plant does, like opening a valve to cause a flood or adding too much chemical to the water.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">Pipeline &amp; Fuel System Attacks</div>
+        <div class="threat-body plain-hide">Ransomware and intrusions on pipeline control systems can force emergency shutdowns, stopping fuel flow, triggering pressure anomalies, and creating spill or explosion risk. The Colonial Pipeline attack showed how fast a single intrusion becomes a national crisis.</div>
+        <div class="threat-body plain-only">Hackers can break into the computers that control oil and gas pipelines. This can force the pipeline to shut down, causing fuel shortages. In 2021, one attack on the Colonial Pipeline caused gas shortages across the entire East Coast of the U.S. within days.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">Power Grid Disruption</div>
+        <div class="threat-body plain-hide">Electrical grids run on the same ICS/SCADA systems as water plants. Attackers who cut power to a region don't just darken homes, they disable water pumps, hospital equipment, heating systems, and environmental monitoring sensors simultaneously.</div>
+        <div class="threat-body plain-only">Power grids use similar computer systems to water plants. If a hacker shuts down the power in an area, it doesn't just turn off the lights. It also shuts down water pumps, hospital machines, and heating systems all at the same time, which can be life-threatening.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">State-Sponsored Attacks</div>
+        <div class="threat-body plain-hide">Government-backed hackers from Russia, Iran, and China have targeted U.S. and European infrastructure, water systems, power grids, and pipelines. Often the goal is testing capabilities or sending a geopolitical message.</div>
+        <div class="threat-body plain-only">Some hackers work for foreign governments, like Russia, Iran, or China. These hackers target other countries' water systems, power grids, and pipelines. Their goal is usually to test what they can break, or to send a warning message during political conflicts.</div>
+      </div>
+      <div class="threat-card">
+        <div class="threat-title">Chemical Level Tampering</div>
+        <div class="threat-body plain-hide">The scariest threat for water facilities: treatment chemicals like chlorine keep water safe, but wrong levels can poison people and contaminate rivers. The 2021 Oldsmar, FL attacker tried exactly this.</div>
+        <div class="threat-body plain-only">Water plants add small amounts of chemicals like chlorine to kill germs and make water safe to drink. Hackers can try to change those levels. Too much chlorine can poison people. In 2021, a hacker in Florida tried to add 111 times the safe level of a chemical to the water supply. A worker caught it just in time.</div>
+      </div>
+    </div>
+
+    <div class="vuln-section">
+      <div style="font-family:var(--cond);font-size:1.3rem;font-weight:700;text-transform:uppercase;color:var(--text);margin-bottom:1.5rem;letter-spacing:0.05em;">
+        <span class="plain-hide">Critical Vulnerability Prevalence</span>
+        <span class="plain-only">How Many Water Plants Have These Problems</span>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">Default Passwords</span><span class="plain-only">Easy-to-guess Passwords</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:82%"></div></div>
+        <div class="vuln-pct">82%</div>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">Outdated OS / Software</span><span class="plain-only">Old, Unupdated Software</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:70%"></div></div>
+        <div class="vuln-pct">70%</div>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">Exposed HMI Interfaces</span><span class="plain-only">Control Screens Open to the Internet</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:65%"></div></div>
+        <div class="vuln-pct">65%</div>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">Unsecured Remote Access (RDP)</span><span class="plain-only">Anyone Can Log In Remotely</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:58%"></div></div>
+        <div class="vuln-pct">58%</div>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">No Network Segmentation</span><span class="plain-only">No Walls Between Computer Systems</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:51%"></div></div>
+        <div class="vuln-pct">51%</div>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">Internet-Exposed ICS/SCADA (Energy)</span><span class="plain-only">Energy Control Systems Visible Online</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:44%"></div></div>
+        <div class="vuln-pct">44%</div>
+      </div>
+      <div class="vuln-row">
+        <div class="vuln-name"><span class="plain-hide">Unpatched Firmware (Pipeline/Dam)</span><span class="plain-only">Pipeline &amp; Dam Software Never Updated</span></div>
+        <div class="vuln-bar-wrap"><div class="vuln-bar-fill" style="width:38%"></div></div>
+        <div class="vuln-pct">38%</div>
+      </div>
+      <div style="font-family:var(--mono);font-size:0.68rem;color:var(--text-dim);margin-top:0.75rem;">
+        Sources: EPA inspections 2023–2024 (water); CISA ICS advisories 2023–2024 (energy/pipeline)
+      </div>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-text">
+        <h2>Why Environmental Infrastructure?</h2>
+        <p class="plain-hide">Water plants, pipelines, power grids, and dams are attractive targets because they're essential, and old. Most were built decades before the internet existed, using control systems never designed to be connected online. Today they are, and that gap is dangerous.</p>
+        <p class="plain-only">Water plants, pipelines, power lines, and dams were built a long time ago, before the internet even existed. Their computers were never meant to be connected online. But now they are, and that makes them easy targets for hackers.</p>
+        <p class="plain-hide">When hackers reach these systems, the consequences aren't just economic or political, they're physical and ecological. Contaminated waterways, ruptured pipelines, flooded rivers from opened dam gates: the environment pays a price that often goes unnoticed in the news cycle.</p>
+        <p class="plain-only">When hackers break into these systems, it's not just a computer problem. Real, physical things happen. Rivers get polluted. Pipelines burst and leak. Dams get opened and flood entire areas. Animals and ecosystems can be harmed, and it barely makes the news.</p>
+        <p class="plain-hide">The EPA has called the water sector's cybersecurity posture "alarming", 70%+ of inspected systems have critical vulnerabilities. The energy sector faces similar exposure, with ICS/SCADA systems across grids and pipelines frequently found internet-accessible with default credentials.</p>
+        <p class="plain-only">The EPA (the government agency that protects our environment) inspected water systems across the U.S. and found that over 70% of them had serious security problems. Power grids and pipelines are in similar shape, with many of their control systems openly accessible on the internet using easy-to-guess passwords.</p>
+        <h2 style="margin-top:1.5rem;">The Environmental Cascade</h2>
+        <p class="plain-hide">A cyberattack on infrastructure rarely stays contained. Chemical contamination flows downstream. A ruptured pipeline leaks into soil and groundwater. A dam opened remotely floods a river ecosystem. The ripple effect from a single compromised computer can reach ecosystems miles away, and linger for years.</p>
+        <p class="plain-only">One hacked computer can cause a chain reaction. Dirty chemicals flow into rivers. Oil leaks into the ground. A hacked dam floods a whole valley. The damage from a single attack can spread for miles and last for years, hurting wildlife, plants, and communities long after the hack is over.</p>
+      </div>
+      <div>
+        <div class="epa-stat-box">
+          <span class="epa-big">70%</span>
+          <div class="epa-caption"><span class="plain-hide">of U.S. water systems inspected by the EPA have "alarming" cybersecurity vulnerabilities</span><span class="plain-only">of U.S. water plants checked by the government have serious security problems that could let hackers in</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1rem;">
+          <div style="background:var(--surface);padding:1rem;text-align:center;">
+            <div style="font-family:var(--cond);font-size:1.8rem;font-weight:900;color:var(--warning);line-height:1;">$4.4M</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.3rem;letter-spacing:0.08em;">COLONIAL PIPELINE RANSOM</div>
+          </div>
+          <div style="background:var(--surface);padding:1rem;text-align:center;">
+            <div style="font-family:var(--cond);font-size:1.8rem;font-weight:900;color:var(--danger);line-height:1;">225K</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.3rem;letter-spacing:0.08em;">LOST POWER, UKRAINE 2015</div>
+          </div>
+          <div style="background:var(--surface);padding:1rem;text-align:center;">
+            <div style="font-family:var(--cond);font-size:1.8rem;font-weight:900;color:var(--danger);line-height:1;">22</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.3rem;letter-spacing:0.08em;">DANISH ENERGY ORGS HIT AT ONCE</div>
+          </div>
+          <div style="background:var(--surface);padding:1rem;text-align:center;">
+            <div style="font-family:var(--cond);font-size:1.8rem;font-weight:900;color:var(--water);line-height:1;">2024</div>
+            <div style="font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);margin-top:0.3rem;letter-spacing:0.08em;">ARKANSAS CITY, KS MANUAL TAKEOVER</div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2010</div>
+            <div class="tl-title">Stuxnet, The Blueprint</div>
+            <div class="tl-body plain-hide">First known cyberweapon targeting industrial control systems. Damaged Iranian nuclear centrifuges via Siemens PLCs, the same systems used in water facilities.</div>
+            <div class="tl-body plain-only">The first-ever computer virus designed to physically destroy machines. It secretly damaged equipment inside an Iranian nuclear plant. The scary part: it used the same type of computer controllers found in water plants today.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2021</div>
+            <div class="tl-title">Oldsmar, Florida</div>
+            <div class="tl-body plain-hide">Attacker accessed facility remotely and raised sodium hydroxide to 111× safe levels. A vigilant operator caught the change in time.</div>
+            <div class="tl-body plain-only">A hacker broke into a Florida water plant's computer and tried to add 111 times the safe amount of a dangerous chemical to the drinking water. A worker noticed the mouse cursor moving on its own and stopped it just in time.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2023</div>
+            <div class="tl-title">Aliquippa, Pennsylvania</div>
+            <div class="tl-body plain-hide">Iranian-linked group (Cyber Av3ngers) compromised a Unitronics PLC at a water authority station, forcing manual operations.</div>
+            <div class="tl-body plain-only">Hackers connected to Iran broke into a water station in Pennsylvania and took over one of its control devices. Workers had to switch to manual control to keep the water running safely.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <div class="tl-title">Muleshoe, Texas</div>
+            <div class="tl-body plain-hide">Russian-linked hackers caused a water tank to overflow for 30–45 minutes by manipulating SCADA settings. Multiple Texas cities targeted simultaneously.</div>
+            <div class="tl-body plain-only">Hackers linked to Russia hacked into a Texas water plant's control system and made a water tank overflow for almost an hour. Several other Texas towns were attacked at the same time.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025</div>
+            <div class="tl-title">Bremanger, Norway</div>
+            <div class="tl-body plain-hide">Pro-Russian hackers seized control of a dam and opened a floodgate for four hours. First confirmed dam takeover by cyberattack.</div>
+            <div class="tl-body plain-only">Hackers took over the controls of a dam in Norway and forced its floodgates open for four hours, sending a surge of water downstream. This was the first time in history a dam was taken over by a cyberattack.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== INCIDENTS ===== -->
+<section id="incidents">
+  <div class="page-header">
+    <div class="page-label">Real attacks. Real ecosystems. Real consequences.</div>
+    <h1 class="page-title">It Already<br>Happened Here</h1>
+    <p class="page-desc plain-hide">These aren't warnings about the future, power grids, pipelines, dams, and water systems have already been attacked. Explore the incidents, find ones near you, and run a simulation to see how attacks ripple through the environment.</p>
+    <p class="page-desc plain-only">These are real hacking incidents that have already happened, not made-up examples. You can search for ones near where you live. Each card explains what happened, who did it, and how it affected nature and people.</p>
+  </div>
+  <div class="container">
+    <!-- NEAR YOU STATE LOOKUP -->
+    <div id="near-you-box" style="background:linear-gradient(135deg,#edf7ed,#d4eed4);border:2px solid var(--border);border-radius:4px;padding:1.5rem 1.75rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+      <div style="font-size:1.6rem;">📍</div>
+      <div style="flex:1;min-width:200px;">
+        <div style="font-family:var(--cond);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text);margin-bottom:0.3rem;">Find Attacks Near You</div>
+        <div style="font-size:0.82rem;color:var(--text-dim);">Select your state to highlight incidents that happened nearby.</div>
+      </div>
+      <select id="state-select" style="background:#fff;border:1.5px solid var(--border);color:var(--text);font-family:var(--mono);font-size:0.8rem;padding:0.55rem 0.9rem;outline:none;cursor:pointer;min-width:180px;border-radius:2px;">
+        <option value="">- Select your state -</option>
+        <option value="FL">Florida</option>
+        <option value="PA">Pennsylvania</option>
+        <option value="TX">Texas</option>
+        <option value="ME">Maine</option>
+        <option value="IN">Indiana</option>
+        <option value="KS">Kansas</option>
+        <option value="OH">Ohio</option>
+        <option value="other">Other / Not Listed</option>
+      </select>
+      <div id="near-you-result" style="width:100%;font-size:0.83rem;color:var(--text-dim);display:none;padding-top:0.5rem;border-top:1px solid var(--border);margin-top:0.5rem;"></div>
+    </div>
+
+    <div class="incident-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="water">Water Treatment</button>
+      <button class="filter-btn" data-filter="wastewater">Wastewater</button>
+      <button class="filter-btn" data-filter="pipeline">Pipeline</button>
+      <button class="filter-btn" data-filter="energy">Energy / Grid</button>
+      <button class="filter-btn" data-filter="dam">Dams</button>
+    </div>
+    <div class="incident-grid" id="incident-grid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIMULATION ===== -->
+<section id="simulation">
+  <div class="page-header">
+    <div class="page-label">See it happen</div>
+    <h1 class="page-title">Watch the<br>Ripple Effect</h1>
+    <p class="page-desc plain-hide">Pick a real water facility attack and watch how it cascades through the environment, from the plant, through the river and forest, to the city. The physical LED display mirrors what you see here. Future versions will include pipeline and grid attacks too.</p>
+    <p class="page-desc plain-only">Choose a real hacking attack and watch what happens step by step. You'll see how a hack at a water plant can spread, making the river unsafe, harming wildlife, and eventually affecting an entire city's water supply.</p>
+  </div>
+  <div class="container">
+    <div class="sim-layout">
+      <!-- SVG Landscape -->
+      <div>
+        <div class="sim-landscape" id="sim-landscape">
+          <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" id="landscape-svg">
+            <!-- Sky -->
+            <defs>
+              <radialGradient id="facilityGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00a8e8" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#00a8e8" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="facilityGlowRed" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2d2d" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#ff2d2d" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="riverGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2d2d" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#ff2d2d" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="vegGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2d2d" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#ff2d2d" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="cityGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2d2d" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#ff2d2d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Background sky -->
+            <rect width="800" height="500" fill="#dbeafe"/>
+            <!-- Soft horizon glow -->
+            <rect x="0" y="280" width="800" height="220" fill="#bbf7d0"/>
+
+            <!-- Ground -->
+            <rect x="0" y="340" width="800" height="160" fill="#86efac"/>
+
+            <!-- River -->
+            <path d="M0,370 Q100,355 200,365 Q300,375 400,360 Q500,345 600,355 Q700,365 800,355 L800,390 Q700,400 600,390 Q500,380 400,395 Q300,410 200,395 Q100,380 0,390 Z" fill="#93c5fd"/>
+            <path d="M0,372 Q100,358 200,368 Q300,378 400,363 Q500,348 600,358 Q700,368 800,358 L800,388 Q700,398 600,388 Q500,378 400,393 Q300,408 200,393 Q100,378 0,388 Z" fill="#60a5fa" opacity="0.7"/>
+
+            <!-- Water facility (left area) -->
+            <rect x="60" y="220" width="120" height="100" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+            <rect x="70" y="230" width="45" height="50" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+            <rect x="125" y="230" width="45" height="50" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+            <rect x="75" y="290" width="90" height="30" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1"/>
+            <!-- Tanks -->
+            <ellipse cx="92" cy="230" rx="22" ry="8" fill="#7dd3fc"/>
+            <ellipse cx="147" cy="230" rx="22" ry="8" fill="#7dd3fc"/>
+            <!-- Pipes -->
+            <rect x="110" y="320" width="6" height="45" fill="#7dd3fc"/>
+            <rect x="140" y="320" width="6" height="45" fill="#7dd3fc"/>
+            <!-- Facility label -->
+            <text x="120" y="205" font-family="monospace" font-size="8" fill="#0369a1" text-anchor="middle">WATER TREATMENT</text>
+            <text x="120" y="215" font-family="monospace" font-size="8" fill="#0369a1" text-anchor="middle">FACILITY</text>
+
+            <!-- Vegetation / forest (middle) -->
+            <polygon points="300,220 320,280 280,280" fill="#4ade80"/>
+            <polygon points="340,200 365,275 315,275" fill="#22c55e"/>
+            <polygon points="380,215 400,280 360,280" fill="#4ade80"/>
+            <polygon points="420,205 445,280 395,280" fill="#22c55e"/>
+            <polygon points="310,240 325,285 295,285" fill="#16a34a"/>
+            <polygon points="350,225 370,285 330,285" fill="#16a34a"/>
+            <polygon points="390,235 410,285 370,285" fill="#16a34a"/>
+            <text x="370" y="195" font-family="monospace" font-size="8" fill="#15803d" text-anchor="middle">FOREST / VEGETATION</text>
+
+            <!-- City (right) -->
+            <rect x="580" y="240" width="30" height="80" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="620" y="255" width="25" height="65" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="655" y="260" width="40" height="60" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+            <rect x="700" y="245" width="35" height="75" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+            <!-- City windows -->
+            <rect x="585" y="248" width="6" height="5" fill="#fef9c3"/>
+            <rect x="595" y="248" width="6" height="5" fill="#fef9c3"/>
+            <rect x="585" y="260" width="6" height="5" fill="#fef9c3"/>
+            <rect x="595" y="260" width="6" height="5" fill="#fef9c3"/>
+            <rect x="625" y="262" width="5" height="5" fill="#fef9c3"/>
+            <rect x="633" y="262" width="5" height="5" fill="#fef9c3"/>
+            <rect x="660" y="268" width="8" height="6" fill="#fef9c3"/>
+            <rect x="675" y="268" width="8" height="6" fill="#fef9c3"/>
+            <rect x="703" y="252" width="7" height="6" fill="#fef9c3"/>
+            <rect x="716" y="252" width="7" height="6" fill="#fef9c3"/>
+            <text x="655" y="233" font-family="monospace" font-size="8" fill="#475569" text-anchor="middle">CITY</text>
+
+            <!-- Paw print (wildlife zone marker) -->
+            <g transform="translate(480,298) scale(0.65)">
+              <!-- Main pad -->
+              <ellipse cx="0" cy="8" rx="10" ry="8" fill="#a16207"/>
+              <!-- Toe pads -->
+              <ellipse cx="-10" cy="-4" rx="5" ry="4" fill="#a16207"/>
+              <ellipse cx="-4" cy="-10" rx="4.5" ry="4" fill="#a16207"/>
+              <ellipse cx="4" cy="-10" rx="4.5" ry="4" fill="#a16207"/>
+              <ellipse cx="10" cy="-4" rx="5" ry="4" fill="#a16207"/>
+            </g>
+            <text x="480" y="285" font-family="monospace" font-size="7" fill="#15803d" text-anchor="middle">WILDLIFE</text>
+
+            <!-- LED GLOW LAYERS (invisible by default, animated by JS) -->
+            <!-- Facility LED -->
+            <ellipse id="led-facility" cx="120" cy="260" rx="60" ry="45" fill="url(#facilityGlow)" class="led-facility led-off"/>
+            <!-- River LED -->
+            <ellipse id="led-river" cx="400" cy="375" rx="180" ry="25" fill="url(#riverGlow)" class="led-river led-off"/>
+            <!-- Vegetation LED -->
+            <ellipse id="led-vegetation" cx="370" cy="250" rx="80" ry="45" fill="url(#vegGlow)" class="led-vegetation led-off"/>
+            <!-- City LED -->
+            <ellipse id="led-city" cx="660" cy="270" rx="85" ry="50" fill="url(#cityGlow)" class="led-city led-off"/>
+            <!-- Animals LED -->
+            <ellipse id="led-animals" cx="480" cy="300" rx="35" ry="20" fill="url(#vegGlow)" class="led-animals led-off"/>
+
+            <!-- Legend -->
+            <circle cx="20" cy="460" r="5" fill="#0077c8"/>
+            <text x="30" y="464" font-family="monospace" font-size="7" fill="#334155">NORMAL</text>
+            <circle cx="90" cy="460" r="5" fill="#d90000"/>
+            <text x="100" y="464" font-family="monospace" font-size="7" fill="#334155">COMPROMISED</text>
+          </svg>
+        </div>
+        <!-- ESP32 Web Serial Connection -->
+        <div id="esp32-bar" style="margin-top:1rem;padding:0.85rem 1rem;background:var(--surface2);border:2px solid var(--water);border-radius:4px;font-family:var(--mono);font-size:0.72rem;">
+          <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;">
+            <span style="font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--water);">Hardware Link</span>
+            <span id="esp32-dot" style="width:8px;height:8px;border-radius:50%;background:var(--border);display:inline-block;flex-shrink:0;transition:background 0.3s;"></span>
+            <span id="esp32-status" style="color:var(--text-dim);flex:1;font-size:0.68rem;">ESP32 NOT CONNECTED — Physical LEDs inactive</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <button id="esp32-connect-btn" onclick="connectESP32()" style="font-family:var(--mono);font-size:0.72rem;padding:0.4rem 1rem;border:1px solid var(--water);background:var(--water);color:#fff;cursor:pointer;border-radius:2px;white-space:nowrap;transition:all 0.2s;font-weight:700;letter-spacing:0.04em;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">⚡ Connect ESP32</button>
+            <span style="color:var(--text-dim);font-size:0.65rem;line-height:1.4;">Sync physical LED display via USB.<br>Requires Chrome or Edge browser.</span>
+            <span id="esp32-no-serial" style="display:none;color:var(--warning);font-size:0.65rem;">Web Serial not supported. Use Chrome or Edge.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control Panel -->
+      <div class="sim-panel">
+        <div class="sim-select">
+          <div class="sim-select-label">Select Attack Scenario</div>
+          <select class="sim-dropdown" id="attack-select">
+            <option value="">- Choose an incident -</option>
+            <option value="oldsmar">Oldsmar, FL (2021), Chemical Manipulation</option>
+            <option value="aliquippa">Aliquippa, PA (2023), PLC Compromise</option>
+            <option value="muleshoe">Muleshoe, TX (2024), Tank Overflow</option>
+            <option value="arkansas">Arkansas City, KS (2024), Treatment Breach</option>
+          </select>
+          <div id="attack-desc" style="margin-top:0.75rem;font-size:0.8rem;color:var(--text-dim);line-height:1.5;min-height:2.5rem;"></div>
+        </div>
+
+        <div class="sim-controls">
+          <button class="sim-run-btn" id="run-btn" disabled>▶ Launch Simulation</button>
+          <button class="sim-reset-btn" id="reset-btn">↺ Reset</button>
+        </div>
+
+        <div class="sim-status" id="sim-status">
+          <div class="sim-status-title">Simulation Log</div>
+          <div class="status-line" id="step-0"><span class="status-dot"></span>Awaiting attack selection...</div>
+        </div>
+
+        <div class="sim-buttons">
+          <div class="sim-btn-title">Explore Environmental Impact<br><span style="opacity:0.6">Press after simulation to explore each zone</span></div>
+          <div class="physical-buttons">
+            <button class="phys-btn blue" data-impact="water">Water / River</button>
+            <button class="phys-btn green" data-impact="vegetation">Vegetation</button>
+            <button class="phys-btn red" data-impact="city">City / People</button>
+            <button class="phys-btn yellow" data-impact="wildlife">Wildlife</button>
+          </div>
+          <div style="margin-top:0.75rem;font-family:var(--mono);font-size:0.65rem;color:var(--text-dim);">
+            Physical buttons on ESP32 mirror these controls
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TAKE ACTION ===== -->
+<section id="action">
+  <div class="page-header">
+    <div class="page-label">You can actually help</div>
+    <h1 class="page-title">Make Your<br>Voice Count</h1>
+    <p class="page-desc plain-hide">Good news: there are real, simple things you can do, whether you have five minutes or five hours. Clean water, safe pipelines, and reliable power are all worth protecting.</p>
+    <p class="page-desc plain-only">There are real things you can do to help, even if you're young or new to this topic. You can contact your local leaders, share what you've learned, or support groups that are working to protect our water and environment.</p>
+  </div>
+  <div class="container">
+    <div class="action-grid">
+
+      <div class="action-card">
+        <div class="action-number">01</div>
+        <div class="action-title">Contact Your Senator</div>
+        <div class="action-body plain-hide">U.S. Senators can support legislation mandating cybersecurity standards for water utilities. The EPA needs more authority and funding to enforce protections. Your voice matters, especially from a constituent.</div>
+        <div class="action-body plain-only">U.S. Senators write and vote on laws. You can write to yours and ask them to make a law that forces water plants to have better computer security. When real people write in, senators actually listen.</div>
+        <div class="letter-template">Dear Senator [Name],
+
+I am writing as your constituent to urge your support for
+stronger cybersecurity protections for America's water
+infrastructure.
+
+Over 70% of inspected U.S. water systems have been found
+to have "alarming" cybersecurity vulnerabilities (EPA, 2023).
+Recent attacks in Texas, Pennsylvania, and internationally
+demonstrate that these threats are real and growing.
+
+I ask that you support:
+• Mandatory cybersecurity standards for water utilities
+• Increased EPA and CISA funding for water sector support
+• Incentives for small utilities to upgrade aging systems
+• Incident reporting requirements to improve national response
+
+Clean, safe water is a fundamental right. Protecting it
+from cyberattack must be a national priority.
+
+Thank you for your service and your attention to this matter.
+
+Sincerely,
+[Your Name]
+[Your City, State]</div>
+        <button class="copy-btn">Copy Letter Template</button>
+      </div>
+
+      <div class="action-card">
+        <div class="action-number">02</div>
+        <div class="action-title">Contact Your Representative</div>
+        <div class="action-body plain-hide">House Representatives can push for hearings, investigations, and funding through the Appropriations Committee. The America's Water Infrastructure Act and similar bills need champions.</div>
+        <div class="action-body plain-only">Your local House Representative also helps write laws and decides where government money goes. Ask them to spend more on protecting our water systems from hackers. Even a short email from you makes a difference.</div>
+        <div class="letter-template">Dear Representative [Name],
+
+I am a constituent writing to urge your action on
+cybersecurity protections for U.S. water infrastructure.
+
+Cyberattacks on water treatment plants, including the
+2021 Oldsmar, FL incident where an attacker attempted to
+poison the water supply, and 2024 attacks on Texas utilities
+by Russian-linked hackers, show that this threat is urgent.
+
+I ask for your support of:
+• Full funding for EPA's Water Security Initiative
+• Passage of legislation requiring baseline cyber hygiene
+  at all publicly-owned water utilities
+• Bipartisan work on the Securing Water for Rural America
+  and Critical Infrastructure Protection Acts
+
+Water is life. Please protect it.
+
+Sincerely,
+[Your Name]
+[Your District]</div>
+        <button class="copy-btn">Copy Letter Template</button>
+      </div>
+
+      <div class="action-card">
+        <div class="action-number">03</div>
+        <div class="action-title">Sign Active Petitions</div>
+        <div class="action-body plain-hide">Several active advocacy campaigns are pushing for stronger water infrastructure cybersecurity protections. Adding your name helps demonstrate public demand for action.</div>
+        <div class="action-body plain-only">A petition is a list of names from people who want the same change. When thousands of people sign, the government pays attention. You can find petitions online asking for better water security and add your name in just a few seconds.</div>
+        <div class="action-body" style="margin-top:0.75rem;">
+          <strong style="color:var(--water);">Where to look:</strong>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;line-height:1.8;font-size:0.82rem;">
+            <li>Change.org, search "water infrastructure security"</li>
+            <li>MoveOn.org, infrastructure protection campaigns</li>
+            <li>Your local utility's public comment periods</li>
+            <li>EPA public comment portals (regulations.gov)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-number">04</div>
+        <div class="action-title">Spread Awareness</div>
+        <div class="action-body plain-hide">Most people have no idea their water supply is at risk from cyberattack. Sharing this issue, with friends, family, and on social media, builds the public pressure needed for political action.</div>
+        <div class="action-body plain-only">Most people have no idea hackers can break into water plants. Just telling your friends, family, or followers about this issue helps. The more people who know, the harder it is for politicians to ignore the problem.</div>
+        <div class="action-body" style="margin-top:0.75rem;">
+          <strong style="color:var(--water);">Key facts to share:</strong>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;line-height:1.8;font-size:0.82rem;">
+            <li>70%+ of U.S. water systems have critical cyber vulnerabilities (EPA)</li>
+            <li>Russian hackers caused a Texas water tank overflow in 2024</li>
+            <li>In 2021, an attacker tried to raise sodium hydroxide to 111× safe levels in Florida</li>
+            <li>400+ U.S. facility control interfaces are exposed online</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-number">05</div>
+        <div class="action-title">Report Concerns</div>
+        <div class="action-body plain-hide">If you work in or near water utilities, or observe suspicious activity related to water infrastructure, reporting it protects everyone. Federal agencies rely on voluntary incident reporting to map and respond to threats.</div>
+        <div class="action-body plain-only">If you work at or near a water plant and notice something weird, like unusual computer behavior or strangers accessing systems, you can report it to the government. These reports help officials find and stop hackers faster.</div>
+        <div class="action-body" style="margin-top:0.75rem;">
+          <strong style="color:var(--water);">Report to:</strong>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;line-height:1.8;font-size:0.82rem;">
+            <li><strong>CISA:</strong> cisa.gov/report, 24/7 cyber incident reporting</li>
+            <li><strong>EPA Water Security:</strong> water.epa.gov/security</li>
+            <li><strong>FBI IC3:</strong> ic3.gov, internet crime complaints</li>
+            <li><strong>WaterISAC:</strong> waterisac.org, sector-specific threat sharing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-number">06</div>
+        <div class="action-title">Support Water Security Research</div>
+        <div class="action-body plain-hide">Academic and nonprofit organizations are developing better defenses for water infrastructure. Supporting their work, financially or by raising awareness, accelerates the solutions we need.</div>
+        <div class="action-body plain-only">Scientists and nonprofits are working to build better security for water systems. You can support them by donating, volunteering, or just spreading the word about their work. Better research means better protection for everyone.</div>
+        <div class="action-body" style="margin-top:0.75rem;">
+          <strong style="color:var(--water);">Organizations doing this work:</strong>
+          <ul style="margin-top:0.5rem;padding-left:1.25rem;line-height:1.8;font-size:0.82rem;">
+            <li>Water Research Foundation (waterrf.org)</li>
+            <li>WaterISAC, threat intelligence sharing</li>
+            <li>AWWA (American Water Works Association)</li>
+            <li>CISA Water Sector Working Group</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--safe);padding:1.5rem;margin-top:2rem;">
+      <div style="font-family:var(--cond);font-size:1rem;font-weight:700;text-transform:uppercase;color:var(--safe);margin-bottom:0.5rem;">Find Your Representatives</div>
+      <p class="plain-hide" style="font-size:0.85rem;color:var(--text-dim);line-height:1.6;">Visit <strong style="color:var(--water);">congress.gov/members</strong> to find and contact your U.S. Senators and House Representatives by ZIP code. State-level contacts are available at your state legislature's website.</p>
+      <p class="plain-only" style="font-size:0.85rem;color:var(--text-dim);line-height:1.6;">Go to <strong style="color:var(--water);">congress.gov/members</strong> and type in your ZIP code. It will show you the names and contact info for your local senators and representatives. You can email them directly from there — it only takes a few minutes.</p>
+    </div>
+
+    <div style="background:rgba(255,140,0,0.06);border:1px solid var(--warning);padding:1.5rem;margin-top:1.5rem;">
+      <div style="font-family:var(--cond);font-size:1rem;font-weight:700;text-transform:uppercase;color:var(--warning);margin-bottom:0.5rem;">Environmental Justice Note</div>
+      <p class="plain-hide" style="font-size:0.85rem;color:var(--text-dim);line-height:1.6;">Cyberattacks on water infrastructure don't affect everyone equally. Small, rural, and low-income communities often rely on underfunded systems with the weakest defenses, with the fewest resources to recover. When you advocate for water security, advocate for <strong style="color:var(--text);">equitable investment</strong>, not just in large urban utilities, but in the smaller systems that disproportionately serve vulnerable communities. The EPA's <strong style="color:var(--water);">Environmental Justice program (epa.gov/environmentaljustice)</strong> provides tools to identify and support these communities.</p>
+      <p class="plain-only" style="font-size:0.85rem;color:var(--text-dim);line-height:1.6;">Not everyone is affected the same way. Small towns, farming communities, and lower-income neighborhoods often have older, less protected water systems, and fewer resources to fix problems after an attack. When pushing for better water security, it's important to make sure the smaller, less well-known communities get help too, not just big cities. The EPA has a program specifically for this at <strong style="color:var(--water);">epa.gov/environmentaljustice</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PIT / ABOUT THIS PROJECT ===== -->
+<section id="pit">
+  <div class="page-header">
+    <div class="page-label">Who is this for?</div>
+    <h1 class="page-title">Built for<br>Everyone</h1>
+    <p class="page-desc">Clean water affects all of us, from students to policy makers, rural families to city dwellers. This tool was designed to be accessible, honest, and actionable for anyone who cares about it.</p>
+  </div>
+  <div class="container">
+
+    <!-- Plain Language Banner -->
+    <div style="background:rgba(0,229,160,0.07);border:1px solid var(--safe);padding:1.25rem 1.5rem;margin-bottom:3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:var(--cond);font-weight:700;text-transform:uppercase;color:var(--safe);font-size:0.9rem;margin-bottom:0.3rem;">Accessibility First</div>
+        <div style="font-size:0.82rem;color:var(--text-dim);">Use the <strong style="color:var(--safe);">Plain Language</strong> button in the nav bar to switch the whole site to simpler, everyday language: no technical jargon. Use <strong style="color:var(--safe);">A+ / A-</strong> to adjust text size. Use <strong style="color:var(--safe);">◑</strong> for high contrast mode.</div>
+      </div>
+      <button class="a11y-btn plain-toggle" class="a11y-btn plain-toggle" style="flex-shrink:0;padding:0.5rem 1rem;font-size:0.75rem;">📖 Try Plain Language</button>
+    </div>
+
+    <!-- 4 PIT Elements -->
+    <div style="font-family:var(--cond);font-size:1.3rem;font-weight:700;text-transform:uppercase;color:var(--text);margin-bottom:1.5rem;letter-spacing:0.05em;">The Four PIT Elements</div>
+    <div class="pit-grid">
+
+      <div class="pit-card">
+        <div class="pit-card-accent" style="background:linear-gradient(90deg,var(--water),var(--safe));"></div>
+        <div class="pit-card-icon">♿</div>
+        <div class="pit-card-title">Equity &amp; Inclusion</div>
+        <div class="pit-card-body">Water insecurity hits hardest in communities that are already under-resourced. This project was designed to be usable by everyone, not just tech experts.</div>
+        <ul class="pit-card-list">
+          <li><strong style="color:var(--water);">Plain Language mode</strong>, removes technical jargon for non-expert audiences</li>
+          <li><strong style="color:var(--water);">High Contrast mode</strong>: improves readability for low vision users</li>
+          <li><strong style="color:var(--water);">Font size controls</strong>: accessible for visual impairments</li>
+          <li><strong style="color:var(--water);">Keyboard navigable</strong>: all interactive elements work without a mouse</li>
+          <li><strong style="color:var(--water);">Mobile responsive</strong>: works on low-cost devices</li>
+          <li><strong style="color:var(--water);">Incidents include small communities</strong>. County Mayo (160 households) and Limestone ME, not just large cities</li>
+        </ul>
+      </div>
+
+      <div class="pit-card">
+        <div class="pit-card-accent" style="background:linear-gradient(90deg,var(--safe),#00bfa5);"></div>
+        <div class="pit-card-icon">🤝</div>
+        <div class="pit-card-title">Community Engagement</div>
+        <div class="pit-card-body">Rather than talking <em>about</em> communities, we surface their real experiences and give people direct tools to act.</div>
+        <ul class="pit-card-list">
+          <li><strong style="color:var(--safe);">Real incident data</strong> from affected municipalities, not abstract scenarios</li>
+          <li><strong style="color:var(--safe);">Physical landscape model</strong>, built to be shown in community settings, libraries, schools</li>
+          <li><strong style="color:var(--safe);">Take Action page</strong>, letter templates for writing to elected representatives</li>
+          <li><strong style="color:var(--safe);">Local reporting resources</strong>, WaterISAC, CISA, EPA for community members to flag concerns</li>
+          <li><strong style="color:var(--safe);">Environmental justice framing</strong>, links attacks to who bears the cost of contamination</li>
+        </ul>
+      </div>
+
+      <div class="pit-card">
+        <div class="pit-card-accent" style="background:linear-gradient(90deg,var(--warning),var(--danger));"></div>
+        <div class="pit-card-icon">⚖️</div>
+        <div class="pit-card-title">Ethical Risk Awareness</div>
+        <div class="pit-card-body">We thought carefully about what could go wrong with a tool like this, and built in specific ways to reduce those risks.</div>
+        <div style="margin-top:1rem;">
+          <div class="ethics-risk-row">
+            <div class="ethics-risk-label">Threat Amplification</div>
+            <div class="ethics-risk-body">Publicizing vulnerabilities could inadvertently help attackers.
+              <div class="ethics-mitigation">All incident data is from public government and news sources (CISA, EPA, Reuters). No novel technical attack details are disclosed.</div>
+            </div>
+          </div>
+          <div class="ethics-risk-row">
+            <div class="ethics-risk-label">Fear Without Agency</div>
+            <div class="ethics-risk-body">Showing only threats without solutions can cause helplessness.
+              <div class="ethics-mitigation">Every section links to the Take Action page. Simulation ends with concrete next steps, not just damage.</div>
+            </div>
+          </div>
+          <div class="ethics-risk-row">
+            <div class="ethics-risk-label">Unequal Access</div>
+            <div class="ethics-risk-body">High-tech interfaces exclude users without technical literacy or modern devices.
+              <div class="ethics-mitigation">Plain Language toggle, font controls, high contrast, and mobile-first design ensure broad accessibility.</div>
+            </div>
+          </div>
+          <div class="ethics-risk-row">
+            <div class="ethics-risk-label">Surveillance Framing</div>
+            <div class="ethics-risk-body">Framing cyber monitoring as purely protective can normalize surveillance infrastructure that harms marginalized communities.
+              <div class="ethics-mitigation">Take Action page emphasizes community oversight, policy advocacy, and FOIA/public comment rights, not just top-down tech solutions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pit-card">
+        <div class="pit-card-accent" style="background:linear-gradient(90deg,#7c4dff,var(--water));"></div>
+        <div class="pit-card-icon">🔬</div>
+        <div class="pit-card-title">Interdisciplinary Development</div>
+        <div class="pit-card-body">This project pulls together six fields, because water security is too complex for any one discipline to solve alone.</div>
+        <ul class="pit-card-list">
+          <li><strong style="color:#b388ff;">Electrical Engineering</strong>, ESP32 hardware, LED circuits, button logic</li>
+          <li><strong style="color:var(--water);">Computer Science</strong>, embedded systems programming, web development, Web Serial API</li>
+          <li><strong style="color:var(--safe);">Environmental Science</strong>, ecological cascade modeling, aquatic toxicology context</li>
+          <li><strong style="color:var(--warning);">Public Policy</strong>, EPA/CISA regulation landscape, legislative advocacy pathways</li>
+          <li><strong style="color:#ff80ab);">Education Design</strong>, interaction-based learning, scaffolded discovery, multiple modalities</li>
+          <li><strong style="color:#80d8ff;">Social Science</strong>, environmental justice framing, community impact analysis</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interdisciplinary visual breakdown -->
+    <div style="font-family:var(--cond);font-size:1.3rem;font-weight:700;text-transform:uppercase;color:var(--text);margin-bottom:1.5rem;letter-spacing:0.05em;">Disciplines at Work in This Project</div>
+    <div class="pit-discipline-grid">
+      <div class="pit-discipline">
+        <div class="pit-discipline-icon">⚡</div>
+        <div class="pit-discipline-name">Engineering</div>
+        <div class="pit-discipline-desc">ESP32, LED circuits, breadboard, sensors, Web Serial API</div>
+      </div>
+      <div class="pit-discipline">
+        <div class="pit-discipline-icon">💻</div>
+        <div class="pit-discipline-name">Computer Science</div>
+        <div class="pit-discipline-desc">Embedded C++, HTML/CSS/JS, ICS/SCADA systems education</div>
+      </div>
+      <div class="pit-discipline">
+        <div class="pit-discipline-icon">🌊</div>
+        <div class="pit-discipline-name">Env. Science</div>
+        <div class="pit-discipline-desc">Ecological cascades, aquatic toxicology, riparian systems</div>
+      </div>
+      <div class="pit-discipline">
+        <div class="pit-discipline-icon">📜</div>
+        <div class="pit-discipline-name">Public Policy</div>
+        <div class="pit-discipline-desc">EPA regulation, CISA advisories, legislative advocacy</div>
+      </div>
+      <div class="pit-discipline">
+        <div class="pit-discipline-icon">🎓</div>
+        <div class="pit-discipline-name">Education</div>
+        <div class="pit-discipline-desc">Multi-modal learning, hands-on interaction, scaffolded discovery</div>
+      </div>
+      <div class="pit-discipline">
+        <div class="pit-discipline-icon">⚖️</div>
+        <div class="pit-discipline-name">Social Justice</div>
+        <div class="pit-discipline-desc">Environmental equity, community vulnerability, access frameworks</div>
+      </div>
+    </div>
+
+    <!-- Who is most affected box -->
+    <div style="background:var(--surface);border:1px solid var(--border);padding:2rem;margin-bottom:3rem;">
+      <div style="font-family:var(--cond);font-size:1.1rem;font-weight:700;text-transform:uppercase;color:var(--water);margin-bottom:1rem;">Who Bears the Greatest Risk?</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+        <div>
+          <div style="font-family:var(--cond);font-weight:700;font-size:0.85rem;text-transform:uppercase;color:var(--text);margin-bottom:0.4rem;">Rural &amp; Small Communities</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);line-height:1.6;">Small utilities often have no IT staff and old equipment. When they're hit, recovery is slow and costly, and those 160 households in County Mayo had no water for two days.</div>
+        </div>
+        <div>
+          <div style="font-family:var(--cond);font-weight:700;font-size:0.85rem;text-transform:uppercase;color:var(--text);margin-bottom:0.4rem;">Environmental Justice Communities</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);line-height:1.6;">Communities already dealing with pollution face doubled risk. A cyberattack that releases contaminants into waterways they depend on layers new harm onto existing harm.</div>
+        </div>
+        <div>
+          <div style="font-family:var(--cond);font-weight:700;font-size:0.85rem;text-transform:uppercase;color:var(--text);margin-bottom:0.4rem;">Downstream Ecosystems</div>
+          <div style="font-size:0.82rem;color:var(--text-dim);line-height:1.6;">Ecosystems can't report a problem or file a complaint. They absorb chemical and physical damage for years after the "incident" is officially closed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Reflection -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--safe);padding:1.75rem;margin-bottom:2rem;">
+      <div style="font-family:var(--cond);font-size:1rem;font-weight:700;text-transform:uppercase;color:var(--safe);margin-bottom:0.75rem;">Our Design Intent</div>
+      <p style="font-size:0.86rem;color:var(--text-dim);line-height:1.7;margin-bottom:0.75rem;">
+        <strong style="color:var(--text);">Knowledge is protection.</strong> Most people have no idea their tap water has already been targeted by foreign hackers. That gap in awareness is itself a vulnerability.
+      </p>
+      <p style="font-size:0.86rem;color:var(--text-dim);line-height:1.7;">
+        This tool isn't the solution. It's an invitation to curiosity and civic action. We want you to leave not just informed, but ready to do something about it.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== IMPACT POPUP ===== -->
+<div class="impact-popup" id="impact-popup">
+  <div class="impact-modal">
+    <button class="impact-close" id="impact-close-btn">ESC / CLOSE</button>
+    <div style="height: 1.75rem;"></div>
+    <div class="impact-modal-accent" id="impact-accent"></div>
+    <div class="impact-modal-label" id="impact-label"></div>
+    <div class="impact-modal-title" id="impact-title"></div>
+    <div class="impact-modal-body" id="impact-body"></div>
+    <div class="impact-modal-facts" id="impact-facts"></div>
+  </div>
+</div>
+
+<script>
+// =====================
+// NAVIGATION
+// =====================
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav a[id^="nav-"]').forEach(a => a.classList.remove('active'));
+  const section = document.getElementById(id);
+  if (section) section.classList.add('active');
+  const navLink = document.getElementById('nav-' + id);
+  if (navLink) navLink.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Wire up all interactive elements via addEventListener (no inline onclick needed)
+document.addEventListener('DOMContentLoaded', function() {
+
+  // Nav tabs and section buttons (data-section)
+  document.querySelectorAll('[data-section]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      showSection(this.getAttribute('data-section'));
+    });
+  });
+
+  // Filter buttons (data-filter)
+  document.querySelectorAll('[data-filter]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      filterIncidents(this.getAttribute('data-filter'), this);
+    });
+  });
+
+  // Impact zone buttons (data-impact)
+  document.querySelectorAll('[data-impact]').forEach(function(el) {
+    el.addEventListener('click', function() {
+      const zone = this.getAttribute('data-impact');
+      showImpact(zone);
+      if (ESP_IMPACT[zone]) sendESP32(ESP_IMPACT[zone]);
+    });
+  });
+
+  // Accessibility buttons
+  var btnContrast = document.getElementById('btn-contrast');
+  if (btnContrast) btnContrast.addEventListener('click', toggleContrast);
+
+  var btnFontDown = document.getElementById('btn-font-down');
+  if (btnFontDown) btnFontDown.addEventListener('click', function() { changeFontSize(-1); });
+
+  var btnFontUp = document.getElementById('btn-font-up');
+  if (btnFontUp) btnFontUp.addEventListener('click', function() { changeFontSize(1); });
+
+  document.querySelectorAll('.plain-toggle').forEach(function(el) {
+    el.addEventListener('click', togglePlain);
+  });
+
+  // Attack select dropdown
+  var attackSel = document.getElementById('attack-select');
+  if (attackSel) attackSel.addEventListener('change', onAttackSelect);
+
+  // State select dropdown
+  var stateSel = document.getElementById('state-select');
+  if (stateSel) stateSel.addEventListener('change', function() { filterByState(this.value); });
+
+  // Sim run / reset buttons
+  var runBtn = document.getElementById('run-btn');
+  if (runBtn) runBtn.addEventListener('click', runSimulation);
+
+  var resetBtn = document.getElementById('reset-btn');
+  if (resetBtn) resetBtn.addEventListener('click', resetSimulation);
+
+  // Impact close button
+  var closeBtn = document.getElementById('impact-close-btn');
+  if (closeBtn) closeBtn.addEventListener('click', closeImpact);
+
+  // Impact popup backdrop click
+  var popup = document.getElementById('impact-popup');
+  if (popup) popup.addEventListener('click', function(e) { if (e.target === this) closeImpact(); });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() { copyText(this); });
+  });
+
+  // Keyboard escape
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeImpact(); });
+
+});
+
+// =====================
+// ACCESSIBILITY TOOLS
+// =====================
+let baseFontSize = 16;
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(24, Math.max(12, baseFontSize + delta * 2));
+  document.documentElement.style.fontSize = baseFontSize + 'px';
+}
+
+function toggleContrast() {
+  document.body.classList.toggle('high-contrast');
+  const btn = document.querySelector('.a11y-btn[id="btn-contrast"]');
+  if (btn) btn.classList.toggle('active', document.body.classList.contains('high-contrast'));
+}
+
+let plainMode = false;
+function togglePlain() {
+  plainMode = !plainMode;
+  document.body.classList.toggle('plain-mode', plainMode);
+  document.querySelectorAll('#plain-btn, .plain-toggle').forEach(b => {
+    b.classList.toggle('active', plainMode);
+    b.textContent = plainMode ? '📖 Technical Language' : '📖 Plain Language';
+  });
+  // Re-render incidents so card body text updates
+  const activeFilter = document.querySelector('.filter-btn.active');
+  renderIncidents(activeFilter ? (activeFilter.dataset.filter || 'all') : 'all');
+  // Refresh attack desc if one is selected
+  if (currentAttack && attackData[currentAttack]) {
+    const desc = document.getElementById('attack-desc');
+    if (desc) desc.textContent = (plainMode && attackData[currentAttack].descPlain) ? attackData[currentAttack].descPlain : attackData[currentAttack].desc;
+  }
+}
+
+
+// =====================
+// INCIDENTS DATA
+// =====================
+const incidents = [
+  {
+    id: 'oldsmar',
+    year: '2021',
+    title: 'Oldsmar Water Treatment Plant',
+    location: '📍 Oldsmar, Florida, USA',
+    type: 'water',
+    tags: ['Remote Access', 'Chemical Tampering', 'Public Health'],
+    body: 'An attacker gained remote access to the treatment facility and increased sodium hydroxide to 111× the safe level. A vigilant operator noticed the cursor moving on their screen and reversed the change before contaminated water reached the public.',
+    bodyPlain: 'A hacker secretly logged into a Florida water plant\'s computer from far away and tried to add 111 times the safe amount of a dangerous chemical to the drinking water. A worker noticed the mouse cursor moving on its own, realized something was wrong, and stopped it just in time before anyone got hurt.',
+    attackMethod: 'TeamViewer remote access software was used to breach the plant. No MFA was in place.',
+    impact: 'Narrowly avoided mass poisoning of 15,000 residents. Highlighted how a single unprotected access point can threaten an entire community.'
+  },
+  {
+    id: 'aliquippa',
+    year: '2023',
+    title: 'Aliquippa Water Authority Attack',
+    location: '📍 Aliquippa, Pennsylvania, USA',
+    type: 'water',
+    tags: ['Iranian Actors', 'PLC Compromise', 'Manual Operations'],
+    body: 'Iranian-affiliated group "Cyber Av3ngers" (CyberAv3ngers) compromised a Unitronics programmable logic controller (PLC) managing water pressure at a booster station, displaying anti-Israeli messaging and forcing manual operations.',
+    bodyPlain: 'Hackers connected to the Iranian government broke into a water station in Pennsylvania. They took control of a device that manages water pressure, left a threatening message on the screen, and forced the workers to run everything by hand instead of using computers.',
+    attackMethod: 'Default password exploitation on an internet-exposed Unitronics Vision Series PLC. The device was directly accessible online.',
+    impact: 'Water pressure management disrupted, requiring manual oversight. CISA and FBI issued emergency advisories to utilities nationwide about Unitronics PLCs.'
+  },
+  {
+    id: 'muleshoe',
+    year: '2024',
+    title: 'Muleshoe & Texas Water Facilities',
+    location: '📍 Muleshoe + Multiple Texas Cities, USA',
+    type: 'water',
+    tags: ['Russian Actors', 'SCADA', 'Tank Overflow', 'Ransomware'],
+    body: 'Pro-Russian hacker group Sandworm-affiliated actors manipulated SCADA controls at the Muleshoe water facility, causing a water storage tank to overflow for 30–45 minutes. Multiple Texas cities reported concurrent attacks in January 2024.',
+    bodyPlain: 'Russian hackers broke into the computer controls of a water plant in Texas and made a large water tank overflow for about 45 minutes, wasting thousands of gallons. At the same time, several other Texas towns were attacked too — it was a coordinated attack on multiple water systems at once.',
+    attackMethod: 'Exploitation of unsecured remote access to SCADA systems. The North Texas Municipal Water District also had 33,000 files stolen by a ransomware group in the same period.',
+    impact: 'Water tank overflow, potential contamination risk, disruption of service. Demonstrated coordinated multi-target strategy against U.S. water infrastructure.'
+  },
+  {
+    id: 'ireland',
+    year: '2023',
+    title: 'County Mayo Water Scheme Attack',
+    location: '📍 County Mayo, Ireland',
+    type: 'water',
+    tags: ['Supply Outage', '160 Households', 'Similar Methods'],
+    body: 'A cyberattack on a private group water scheme caused a two-day water outage for 160 households. Attackers used similar methods to the Aliquippa attack, targeting an internet-exposed Unitronics PLC.',
+    bodyPlain: 'Hackers broke into a small community water system in Ireland and cut off the water supply to 160 homes for two full days. They used the exact same trick as the Pennsylvania attack — guessing the default password on a device that was visible on the internet.',
+    attackMethod: 'Default credentials on internet-exposed industrial control hardware, the same vulnerability exploited in the Pennsylvania incident weeks earlier.',
+    impact: '160 households without water for two days. Demonstrated that attacks are not limited to large utilities, small community water systems are equally exposed.'
+  },
+  {
+    id: 'norway',
+    year: '2025',
+    title: 'Bremanger Dam Takeover',
+    location: '📍 Bremanger, Norway',
+    type: 'dam',
+    tags: ['Dam Control', 'Floodgate', 'Pro-Russian', 'Environmental'],
+    body: 'Pro-Russian hackers confirmed to have seized control of a hydroelectric dam in Bremanger, remotely opening a floodgate for four hours. The first publicly confirmed case of attackers achieving physical control of dam infrastructure.',
+    bodyPlain: 'Hackers took over the computer controls of a dam in Norway and forced its floodgates to open for four straight hours. This sent a huge surge of water downstream, threatening communities and wildlife below. It was the first time in history that hackers had ever taken physical control of a dam.',
+    attackMethod: 'Remote access to dam control systems via compromised industrial network credentials.',
+    impact: 'Uncontrolled water release for 4+ hours downstream. Potential flooding, environmental damage to river ecosystem, and fish population disruption. Demonstrated that dams, with their enormous environmental impact potential, are viable attack targets.'
+  },
+  {
+    id: 'israel2020',
+    year: '2020',
+    title: 'Israeli Water System Attack',
+    location: '📍 Israel (Multiple Sites)',
+    type: 'water',
+    tags: ['Chlorine Levels', 'State-Sponsored', 'Chemical Tampering'],
+    body: 'Iranian-backed attackers attempted to alter chlorine and other chemical levels in Israeli water treatment facilities. Israeli cyber authorities detected and neutralized the attack, but acknowledged it could have caused "mass casualties" had it succeeded.',
+    bodyPlain: 'Hackers backed by the Iranian government tried to secretly change the chemical levels in several Israeli water plants at the same time. Israeli cybersecurity teams caught and stopped the attack in time. Officials later said that if it had succeeded, it could have made huge numbers of people seriously ill.',
+    attackMethod: 'Multi-stage intrusion targeting ICS/SCADA systems at multiple water authority sites simultaneously.',
+    impact: 'Narrowly prevented. Had chemical levels been altered to dangerous extremes, the attack could have caused widespread illness and environmental contamination. Led to significant Israeli hardening of water infrastructure.'
+  },
+  {
+    id: 'arkansas',
+    year: '2024',
+    title: 'Arkansas City Water Facility',
+    location: '📍 Arkansas City, Kansas, USA',
+    type: 'water',
+    tags: ['Manual Operations', 'Facility Breach', 'CISA Response'],
+    body: 'A cyber incident at the Arkansas City water treatment facility required the facility to switch entirely to manual operations as a precautionary measure. CISA and state authorities were engaged.',
+    bodyPlain: 'Hackers broke into a water treatment plant in Kansas. As a safety precaution, workers turned off all the automated systems and switched to running everything by hand. The government\'s cybersecurity agency (CISA) was called in to help investigate.',
+    attackMethod: 'Details not fully disclosed, but consistent with intrusion targeting water system control networks.',
+    impact: 'Temporary disruption to automated treatment operations. Manual operations are error-prone and not sustainable for extended periods, highlighting how cyber incidents have real operational consequences.'
+  },
+  {
+    id: 'cyberav3ngers',
+    year: '2023',
+    title: 'CyberAv3ngers, Multi-State PLC Attack',
+    location: '📍 Pennsylvania + Multiple U.S. States',
+    type: 'water',
+    tags: ['IRGC-Affiliated', 'Unitronics PLCs', 'Default Passwords', 'Multi-State'],
+    body: 'IRGC-affiliated group CyberAv3ngers targeted water and wastewater systems across multiple U.S. states by exploiting Unitronics PLCs left with factory-default passwords. Affected systems were forced into manual operation and displayed the message: "You have been hacked, down with Israel."',
+    bodyPlain: 'A hacker group connected to the Iranian government broke into water systems across several U.S. states. They got in simply by using the factory-set default passwords that facilities had never bothered to change. They left a threatening message on the screens and forced workers to switch to manual control.',
+    attackMethod: 'Exploited internet-exposed Unitronics Vision Series PLCs using unchanged default credentials, requiring zero advanced hacking skill.',
+    impact: 'Systems across Pennsylvania and other states disrupted. CISA, FBI, and EPA issued a rare joint emergency advisory warning every U.S. water utility to change default PLC passwords immediately.'
+  },
+  {
+    id: 'tipton',
+    year: '2024',
+    title: 'Tipton Wastewater Treatment Plant',
+    location: '📍 Tipton, Indiana, USA',
+    type: 'wastewater',
+    tags: ['Russian Hackers', 'Manual Control', 'Wastewater', 'Cyber Army of Russia'],
+    body: 'The "Cyber Army of Russia" targeted the Tipton Wastewater Treatment Plant, forcing staff to switch to manual control. The attack was part of a broader pattern of Russian hacktivist groups targeting U.S. water and wastewater infrastructure in 2024.',
+    bodyPlain: 'A Russian hacker group attacked a wastewater plant in Indiana. Wastewater plants clean dirty water before sending it back into rivers — if they fail, raw sewage can pollute waterways. The attack forced all the workers to do everything by hand, which is much harder and riskier.',
+    attackMethod: 'Remote intrusion into plant control systems, consistent with tactics used in coordinated Russian hacktivist campaigns targeting critical infrastructure.',
+    impact: 'Wastewater treatment disrupted and switched to manual control. Wastewater system failures risk releasing untreated sewage into waterways, with significant environmental consequences.'
+  },
+  {
+    id: 'colonial',
+    year: '2021',
+    title: 'Colonial Pipeline Ransomware Attack',
+    location: '📍 Eastern United States',
+    type: 'pipeline',
+    tags: ['Ransomware', 'DarkSide', 'Pipeline', 'Fuel Shortage'],
+    body: 'DarkSide ransomware group forced the shutdown of the largest fuel pipeline on the U.S. East Coast, causing widespread gas shortages and a regional emergency declaration across multiple states. Though not a water facility, it demonstrated how ransomware can paralyze critical infrastructure overnight.',
+    bodyPlain: 'A criminal hacker group called DarkSide infected the computers of the largest fuel pipeline on the U.S. East Coast with a virus that locked all the files. The company had to shut the whole pipeline down, which caused gas stations across the Southeast to run out of fuel within days. The government declared a state of emergency.',
+    attackMethod: 'DarkSide ransomware deployed via a compromised VPN account. Colonial paid approximately $4.4 million in ransom, though the FBI later recovered most of it.',
+    impact: 'Gas shortages across the Southeast U.S., price spikes, and a federal emergency declaration. Showed the economic and public safety stakes of infrastructure ransomware attacks.'
+  },
+  {
+    id: 'ukraine2015',
+    year: '2015',
+    title: 'Ukraine Power Grid Attack',
+    location: '📍 Western Ukraine',
+    type: 'energy',
+    tags: ['State-Sponsored', 'BlackEnergy Malware', 'Power Grid', 'First of Its Kind'],
+    body: "The world's first confirmed successful cyberattack on a power grid. BlackEnergy malware cut power to 225,000 customers in western Ukraine during winter. This attack proved that industrial control systems could be weaponized to cause real physical harm at scale.",
+    bodyPlain: 'This was the first time in history that hackers successfully shut down a power grid. Russian government hackers sent a fake email to power company workers in Ukraine, tricked them into downloading a virus, and then used it to cut electricity to 225,000 homes — in the middle of winter. It changed how the whole world thinks about cybersecurity.',
+    attackMethod: 'BlackEnergy malware delivered via spear-phishing emails to utility employees, followed by manual takeover of SCADA systems.',
+    impact: "225,000 people without power in winter. Set the global template for infrastructure cyberattacks and put every nation's grid operators on high alert."
+  },
+  {
+    id: 'denmark2023',
+    year: '2023',
+    title: 'Denmark Energy Sector Attack',
+    location: '📍 Denmark',
+    type: 'energy',
+    tags: ['22 Organizations', 'Zyxel Firewall', 'Coordinated', 'Energy Sector'],
+    body: 'A coordinated cyberattack compromised 22 Danish energy organizations in a single campaign, the largest attack on Danish critical infrastructure. Attackers exploited a vulnerability in Zyxel firewall devices that many organizations had not yet patched.',
+    bodyPlain: 'Hackers attacked 22 different energy companies in Denmark all at the same time — the biggest cyber attack ever on Denmark\'s energy systems. They did it by taking advantage of a security flaw in a type of networking device that many of those companies were using but hadn\'t updated with the latest security fix.',
+    attackMethod: 'Exploitation of an unpatched Zyxel firewall vulnerability (CVE-2023-28771) across multiple energy sector targets simultaneously.',
+    impact: 'Multiple energy organizations breached. Demonstrated that a single unpatched device across many organizations can become a coordinated entry point for nation-scale infrastructure attacks.'
+  },
+  {
+    id: 'sf2021',
+    year: '2021',
+    title: 'San Francisco Bay Area Wastewater Attack',
+    location: '📍 San Francisco Bay Area, California, USA',
+    type: 'wastewater',
+    tags: ['Remote Access', 'Wastewater', 'Operational Disruption', '2021 Wave'],
+    body: "A wastewater treatment plant in the San Francisco Bay Area was targeted by attackers seeking to disrupt operations, part of a wave of water and wastewater attacks in 2021. The attack underscored that the vulnerability wasn't isolated to one region.",
+    bodyPlain: 'Hackers targeted a sewage treatment plant near San Francisco. This plant cleans dirty water before it flows into San Francisco Bay, one of the most important wildlife areas on the West Coast. The attack was part of a nationwide wave of hacks on water systems in 2021, showing the problem isn\'t limited to one area.',
+    attackMethod: 'Remote access exploitation consistent with the 2021 wave of water sector intrusions, likely using exposed control system interfaces.',
+    impact: 'Operational disruption to wastewater treatment. Wastewater failures can release raw sewage and industrial effluent into the San Francisco Bay, threatening one of the most ecologically sensitive estuaries in North America.'
+  },
+  {
+    id: 'maine',
+    year: '2021',
+    title: 'Limestone, Maine Wastewater Attack',
+    location: '📍 Limestone, Maine, USA',
+    type: 'water',
+    tags: ['Ransomware', 'ZuCaNo', 'Wastewater', 'Manual Ops'],
+    body: 'A wastewater facility in Limestone, Maine was hit by ZuCaNo ransomware, encrypting operational data and forcing a switch to full manual control. The attack highlighted that wastewater systems, which protect waterways from contamination, are equally vulnerable.',
+    bodyPlain: 'A ransomware virus (a type of virus that locks all your files) hit a wastewater plant in a small town in Maine. All the plant\'s data was locked up and workers had to run everything manually. This shows that even small, rural water systems that most people don\'t think about are just as much at risk as big city ones.',
+    attackMethod: 'ZuCaNo ransomware deployment via phishing or exposed remote desktop protocol (RDP).',
+    impact: 'Operational disruption and financial cost. Wastewater facilities that fail can release untreated sewage into rivers and groundwater, creating serious environmental contamination.'
+  }
+];
+
+function renderIncidents(filter) {
+  const grid = document.getElementById('incident-grid');
+  const filtered = filter === 'all' ? incidents : incidents.filter(i => i.type === filter);
+  const plain = document.body.classList.contains('plain-mode');
+  grid.innerHTML = filtered.map(inc => `
+    <div class="incident-card ${inc.type}" data-id="${inc.id}" onclick="toggleSimBtn('${inc.id}')">
+      <div class="incident-year">${inc.year}</div>
+      <div class="incident-title">${inc.title}</div>
+      <div class="incident-location">${inc.location}</div>
+      <div class="incident-body">${plain && inc.bodyPlain ? inc.bodyPlain : inc.body}</div>
+      <div class="incident-tags">${inc.tags.map(t => `<span class="tag red">${t}</span>`).join('')}</div>
+      <button class="simulate-btn ${['oldsmar','aliquippa','muleshoe','arkansas'].includes(inc.id) ? 'show' : ''}" onclick="launchSim('${inc.id}', event)">
+        ▶ Simulate This Attack
+      </button>
+    </div>
+  `).join('');
+}
+
+function filterIncidents(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderIncidents(type);
+}
+
+function toggleSimBtn(id) {}
+
+function launchSim(id, e) {
+  e.stopPropagation();
+  showSection('simulation');
+  document.getElementById('attack-select').value = id;
+  onAttackSelect();
+}
+
+renderIncidents('all');
+
+// =====================
+// SIMULATION
+// =====================
+const attackData = {
+  oldsmar: {
+    desc: 'Feb 5, 2021, Remote attacker raised NaOH to 111× safe levels via TeamViewer. Staff caught cursor moving in real time.',
+    descPlain: 'Feb 5, 2021 — A hacker broke in remotely and tried to add 111× the safe amount of a dangerous chemical to Florida\'s drinking water. A worker noticed the mouse moving on its own and stopped it just in time.',
+    steps: [
+      { text: 'Attacker gains remote access via TeamViewer', leds: { facility: 'flash' }, delay: 1500 },
+      { text: 'Sodium hydroxide raised to 111× safe levels', leds: { facility: 'red' }, delay: 2500 },
+      { text: 'Contaminated water enters distribution pipes', leds: { facility: 'red', river: 'red' }, delay: 3000 },
+      { text: 'Chemical plume reaches nearby waterways', leds: { facility: 'red', river: 'red', vegetation: 'red' }, delay: 3000 },
+      { text: 'Aquatic ecosystem begins to degrade', leds: { facility: 'red', river: 'red', vegetation: 'red', animals: 'red' }, delay: 3000 },
+      { text: 'City water supply contaminated, public health crisis', leds: { facility: 'red', river: 'red', vegetation: 'red', animals: 'red', city: 'red' }, delay: 3500 },
+    ],
+    impacts: {
+      water: { label: 'Waterway Impact', title: 'Chemical Contamination of Water Supply', body: 'Sodium hydroxide (lye) at extreme concentrations is severely caustic. In waterways, it rapidly raises pH, killing fish and invertebrates, dissolving the mucus protecting fish gills, and destroying algae that form the base of the food web. Recovery can take months to years.', bodyPlain: 'The chemical the hacker tried to add — called lye — is extremely dangerous in high amounts. If it got into the river, it would change the water chemistry so fast that fish and water bugs would die almost immediately. Even the tiny plants at the bottom of the food chain would be wiped out, and the river could take a year or more to recover.', facts: [['Chemical','Sodium Hydroxide (NaOH, lye)'],['Attempted Level','111× the safe drinking limit'],['Affected Population','~15,000 residents of Oldsmar, FL'],['Detection Method','Operator noticed cursor moving on shared screen']] },
+      vegetation: { label: 'Vegetation Impact', title: 'Riparian & Soil Ecosystem Damage', body: 'Alkaline water seeping into soil and wetlands along the distribution corridor would damage root systems, kill pH-sensitive plants, and create dead zones where native vegetation cannot recover. Riparian buffers, critical for water filtration, would be compromised.', bodyPlain: 'If contaminated water soaked into the ground along riverbanks, it would damage plant roots and kill plants that are sensitive to chemical changes. Over time, the trees and plants that naturally filter water and hold the soil in place would die, making flooding and erosion much worse.', facts: [['pH Change','Extreme alkaline shift in soil and water'],['Most Vulnerable','Wetland plants, root systems, aquatic mosses'],['Recovery Time','6–24 months for full vegetation recovery'],['Secondary Effect','Loss of vegetation = increased erosion and runoff']] },
+      city: { label: 'Human Impact', title: 'Public Health Emergency, Poisoned Water Supply', body: 'If the attack had succeeded and contaminated water reached consumers, it would have caused chemical burns to the mouth, throat, and digestive system. The elderly, children, and immunocompromised individuals face highest risk. A boil order cannot remove chemical contamination.', bodyPlain: 'If the hacker had succeeded, thousands of people would have been drinking poisoned tap water. The chemical would have caused severe burns inside the mouth, throat, and stomach. Boiling the water wouldn\'t help — it doesn\'t remove chemicals. Kids and elderly people would have been in the most danger.', facts: [['Residents at Risk','~15,000 (Oldsmar, FL)'],['Symptoms','Chemical burns, respiratory damage'],['Boil Order Effective?','No, boiling does not remove NaOH'],['Response Time','Operator reversed change in minutes, very close call']] },
+      wildlife: { label: 'Wildlife Impact', title: 'Aquatic and Terrestrial Wildlife Casualties', body: 'Fish kills would be rapid and extensive. Amphibians, extremely sensitive to pH changes, would be the first casualties. Birds and mammals that drink from or feed on affected waterways would suffer secondary poisoning. Disruption of the food chain would affect predator populations for years.', bodyPlain: 'Fish and frogs would have been the first to die — they\'re extremely sensitive to chemical changes in water. Birds and land animals that drink from the river would then get sick too. Once the small creatures at the bottom of the food chain die, it affects everything above them — the whole ecosystem collapses like dominos.', facts: [['Most Vulnerable Species','Fish, amphibians, aquatic invertebrates'],['Mechanism','pH shock, gill damage, chemical burns'],['Cascading Effect','Food chain disruption from base species loss'],['Reporting Body','Florida Fish and Wildlife Conservation Commission']] }
+    }
+  },
+  aliquippa: {
+    desc: 'Nov 25, 2023, Iranian group Cyber Av3ngers exploited default password on internet-exposed Unitronics PLC, compromising water pressure controls.',
+    descPlain: 'Nov 25, 2023 — Hackers linked to Iran broke into a Pennsylvania water station by guessing the factory-default password. They took over the water pressure controls and left a threatening message on the screen.',
+    steps: [
+      { text: 'Unitronics PLC identified via internet scan', leds: { facility: 'flash' }, delay: 1500 },
+      { text: 'Default password exploited, full system access gained', leds: { facility: 'red' }, delay: 2500 },
+      { text: 'Water pressure controls manipulated', leds: { facility: 'red', river: 'red' }, delay: 3000 },
+      { text: 'Pressure fluctuations stress pipe infrastructure', leds: { facility: 'red', river: 'red', city: 'red' }, delay: 3000 },
+      { text: 'Potential pipe bursts threaten soil and waterways', leds: { facility: 'red', river: 'red', city: 'red', vegetation: 'red' }, delay: 3500 },
+    ],
+    impacts: {
+      water: { label: 'Waterway Impact', title: 'Pressure Disruption & Potential Pipe Failure', body: 'Water pressure manipulation can cause pipe bursts, releasing large volumes of water into the surrounding environment. In older infrastructure, this can contaminate groundwater, flood low-lying areas, and introduce sediment and chemical residue into nearby streams.', bodyPlain: 'When hackers mess with water pressure, old pipes can burst like a balloon pumped too full. This sends water gushing into the ground and into nearby streams, carrying chemicals and sediment with it. Underground water sources (called groundwater) that people rely on can get polluted.', facts: [['Attack Vector','Default password, Unitronics Vision PLC'],['System Affected','Water pressure booster station'],['CISA Response','Emergency advisory to all U.S. water utilities'],['Nation-State Actor','Iran (Cyber Av3ngers / IRGC-affiliated)']] },
+      vegetation: { label: 'Vegetation Impact', title: 'Infrastructure Leak & Soil Contamination', body: 'Pipe failures from pressure surges can release chemically-treated water into adjacent soil. Chlorinated water in high concentrations is toxic to soil microorganisms, disrupting the nutrient cycles that vegetation depends on.', bodyPlain: 'When water pipes burst near plants and trees, the treated water (which contains chemicals like chlorine) soaks into the soil. In high amounts, these chemicals kill the tiny organisms in soil that help plants get nutrients. Without those, plants slowly weaken and die even if you can\'t see any visible damage right away.', facts: [['Contamination Type','Chlorinated / chemically-treated water'],['Soil Effect','Microbial disruption, pH alteration'],['Affected Area','Immediate pipe corridor and drainage paths'],['Long-term','Reduced soil productivity near burst sites']] },
+      city: { label: 'Human Impact', title: 'Water Service Disruption & Public Trust Erosion', body: 'Loss of water pressure disrupts hospitals, fire suppression systems, and residential supply. Beyond immediate utility, these attacks erode public trust in infrastructure and can cause panic purchasing and hoarding behavior.', bodyPlain: 'When water pressure drops, hospitals can\'t run properly, fire hydrants stop working, and people\'s taps run dry. Even after the problem is fixed, people stop trusting their tap water — leading to panic buying of bottled water. This one attack made the government warn every water utility in the whole country.', facts: [['Population Affected','Aliquippa area (~9,000 residents)'],['Duration','Hours of manual-only operations'],['Economic Cost','Emergency response, system audit, hardware replacement'],['Broader Impact','CISA issued nationwide advisory affecting 100s of utilities']] },
+      wildlife: { label: 'Wildlife Impact', title: 'Minimal Direct Wildlife Impact, Near Miss', body: 'This particular incident did not result in chemical release, so wildlife impact was limited. However, had pressure manipulation caused pipe failures or improper chemical dosing to reach natural waterways, aquatic life in Beaver County tributaries would have been at significant risk.', bodyPlain: 'Luckily, this attack was caught before it could hurt wildlife. But if the pressure had caused pipes to burst and spill into nearby rivers, the fish and animals in Beaver County\'s streams would have been at serious risk. It\'s a reminder that a quick human response can be the difference between a close call and an environmental disaster.', facts: [['Direct Impact','Minimal, attack contained before water release'],['Risk Level','High if pressure had caused infrastructure failure'],['Local Waterways','Ohio River tributaries in Beaver County, PA'],['Lesson','Containment by human response prevented environmental cascade']] }
+    }
+  },
+  muleshoe: {
+    desc: 'Jan 2024, Russian-linked hackers (Sandworm-affiliated) manipulated SCADA systems at Muleshoe, TX, causing water tank overflow. Multiple Texas cities hit simultaneously.',
+    descPlain: 'Jan 2024 — Russian hackers broke into the computer controls of a Texas water plant and made a storage tank overflow for nearly an hour. They attacked several Texas towns at the same time on purpose.',
+    steps: [
+      { text: 'Coordinated SCADA intrusion across multiple Texas cities', leds: { facility: 'flash' }, delay: 1500 },
+      { text: 'Water tank overflow initiated, 30–45 minutes of uncontrolled release', leds: { facility: 'red' }, delay: 2000 },
+      { text: 'Overflow water runs off into surrounding terrain', leds: { facility: 'red', river: 'red' }, delay: 2500 },
+      { text: 'Saturated soil and nearby vegetation affected', leds: { facility: 'red', river: 'red', vegetation: 'red' }, delay: 3000 },
+      { text: 'Wildlife in runoff path displaced or at risk', leds: { facility: 'red', river: 'red', vegetation: 'red', animals: 'red' }, delay: 3000 },
+      { text: 'City water pressure drops, service disruption citywide', leds: { facility: 'red', river: 'red', vegetation: 'red', animals: 'red', city: 'red' }, delay: 3500 },
+    ],
+    impacts: {
+      water: { label: 'Waterway Impact', title: 'Uncontrolled Water Release & Runoff', body: 'A water tank overflowing for 30–45 minutes releases tens of thousands of gallons. In an arid Texas environment, this sudden water release can flood drainage channels, carry sediment into natural waterways, and in treated water, introduce chlorine and fluoride into streams at toxic concentrations for sensitive species.', bodyPlain: 'Imagine a giant water tank just overflowing and spilling water everywhere for 45 minutes straight — that\'s what happened. In dry West Texas, the land can\'t absorb that much water that fast. It floods into streams carrying chlorine and other chemicals that can poison fish and insects that normally live there.', facts: [['Release Duration','30–45 minutes of tank overflow'],['Estimated Volume','50,000–100,000+ gallons'],['Region','Semi-arid West Texas, high sensitivity to sudden water release'],['Nation-State','Russia (Sandworm / Voodoo Bear affiliated actors)']] },
+      vegetation: { label: 'Vegetation Impact', title: 'Flooding & Soil Disruption in Arid Environment', body: 'In semi-arid West Texas, native vegetation is adapted to minimal water. A sudden large water release causes soil erosion, root disruption, and the introduction of chemically-treated water that disrupts delicate dry-land ecosystems that take decades to establish.', bodyPlain: 'Plants and grasses in West Texas are built to survive with very little water. When a huge flood of water suddenly hits them, it actually hurts them — washing away the soil around their roots and soaking them with chemicals like chlorine that they can\'t handle. These dry-land ecosystems can take 10–15 years to fully grow back.', facts: [['Ecosystem Type','Semi-arid high plains, fragile and slow-recovering'],['Chemical Content','Treated/chlorinated water toxic to native plants'],['Erosion Risk','High, dry soil does not absorb sudden large volumes'],['Recovery','5–15 years for disturbed arid ecosystems']] },
+      city: { label: 'Human Impact', title: 'Water Pressure Loss & Coordinated Infrastructure Attack', body: 'When a large tank overflows, the water system loses pressure, affecting firefighting, hospitals, and homes. Muleshoe was not alone, multiple Texas cities were targeted simultaneously, signaling this was a coordinated stress-test of American water resilience.', bodyPlain: 'When the tank overflowed, the whole town\'s water pressure dropped — meaning taps, fire hydrants, and hospitals all got weaker water flow at once. And this didn\'t just happen in one town. Russian hackers hit several Texas cities at the same time on purpose, testing whether America\'s water systems could handle a coordinated attack.', facts: [['Cities Affected','Muleshoe + multiple others in Jan 2024'],['Water Loss','Thousands of gallons of treated water wasted'],['Pressure Impact','Reduced city-wide pressure for hours'],['Strategic Goal','Demonstrate capability, test U.S. response']] },
+      wildlife: { label: 'Wildlife Impact', title: 'Disruption to Arid Ecosystem Wildlife', body: 'West Texas is home to prairie dogs, mule deer, coyotes, and numerous bird species adapted to arid conditions. Sudden flooding of their habitat disrupts burrows, displaces animals, and can drown ground-nesting birds and small mammals in low-lying runoff areas.', bodyPlain: 'Prairie dogs, deer, coyotes, and many birds live in the West Texas plains. When their habitat suddenly floods, their underground burrows fill with water, nesting spots are destroyed, and small animals can drown. Even animals that survive may abandon the area for months, breaking up their families and food sources.', facts: [['Species at Risk','Prairie dogs, ground-nesting birds, small mammals'],['Mechanism','Habitat flooding, burrow inundation'],['Secondary','Introduced chemicals in natural drinking sources'],['Recovery','Animals may not return to disturbed areas for seasons']] }
+    }
+  },
+  arkansas: {
+    desc: 'Sept 22, 2024 — Hackers breached the Arkansas City, KS water treatment facility, forcing a full shutdown of automated systems and emergency switch to manual operations.',
+    descPlain: 'Sept 22, 2024 — Hackers got into a Kansas water treatment plant\'s computer systems. Workers had to shut everything down and run the whole plant by hand to keep the water safe while the government investigated.',
+    steps: [
+      { text: 'Attacker gains foothold in treatment facility network', leds: { facility: 'flash' }, delay: 1500 },
+      { text: 'Control systems compromised — automated treatment halted', leds: { facility: 'red' }, delay: 2500 },
+      { text: 'Chemical dosing now unmonitored — contamination risk rises', leds: { facility: 'red', river: 'red' }, delay: 3000 },
+      { text: 'Untreated water begins entering distribution system', leds: { facility: 'red', river: 'red', vegetation: 'red' }, delay: 3000 },
+      { text: 'Waterway and soil contamination spreading downstream', leds: { facility: 'red', river: 'red', vegetation: 'red', animals: 'red' }, delay: 3000 },
+      { text: 'City water unsafe — boil advisory issued, service disrupted', leds: { facility: 'red', river: 'red', vegetation: 'red', animals: 'red', city: 'red' }, delay: 3500 },
+    ],
+    impacts: {
+      water: { label: 'Waterway Impact', title: 'Unmonitored Treatment & Downstream Contamination', body: 'When automated treatment systems go offline, chemical dosing — chlorine, fluoride, pH adjusters — becomes inconsistent. Under- or over-dosing creates two risks: under-treated water carries pathogens into the distribution system and eventually waterways, while over-dosing introduces toxic concentrations of treatment chemicals into streams and groundwater.', bodyPlain: 'Water treatment plants add chemicals to make water safe to drink. When the computers that control this are hacked and shut down, nobody is watching how much chemical gets added. Too little and the water carries dangerous bacteria. Too much and it becomes toxic. Either way, that water eventually flows into rivers and streams, affecting everything that lives there.', facts: [['Facility','Arkansas City Water Treatment Plant, KS'],['Date','September 22, 2024'],['Response','Immediate switch to full manual operations'],['Oversight','CISA and Kansas state authorities engaged']] },
+      vegetation: { label: 'Vegetation Impact', title: 'Chemical Runoff Into Riparian Soil', body: 'Improperly treated or over-chlorinated water entering drainage channels seeps into the soil along waterways. High chlorine concentrations destroy soil microbiota — the bacteria and fungi that break down organic matter and support root systems. Affected soils become less productive, and sensitive riparian plants struggle to recover.', bodyPlain: 'If water with too many chemicals in it flows out of the plant and into the ground, it kills the tiny living things in the soil that help plants grow. Tree roots and plants along the riverbank can start dying even though they look fine on the surface. Once the soil\'s "life" is gone, it takes years to come back.', facts: [['Contamination','Over-chlorinated or under-treated discharge'],['Soil Impact','Microbial die-off reducing soil fertility'],['Affected Zone','Drainage corridors and riparian buffer along the Arkansas River'],['Recovery','Months to years depending on exposure duration']] },
+      city: { label: 'Human Impact', title: 'Boil Advisory, Service Disruption & Public Anxiety', body: 'Loss of automated water treatment forces emergency boil advisories and manual operations that are slower, more error-prone, and not sustainable long-term. Hospitals, dialysis centers, and schools are immediately affected. Even after systems are restored, public trust in tap water can take months to recover.', bodyPlain: 'When a water plant has to shut down its computers and do everything by hand, the city has to warn people not to drink the tap water until it\'s tested again. Hospitals and schools have to find other water sources fast. Manual control is slow and can make mistakes, so the danger isn\'t over right away. Even after everything is fixed, many people stay scared to drink the tap water for a long time.', facts: [['Population Served','~12,000 residents of Arkansas City, KS'],['Immediate Action','Boil water advisory and manual operations'],['Critical Services','Hospitals, schools, fire suppression all affected'],['Trust Impact','Public confidence in water safety takes months to restore']] },
+      wildlife: { label: 'Wildlife Impact', title: 'Aquatic Ecosystem Stress from Chemical Imbalance', body: 'The Arkansas River watershed supports paddlefish, channel catfish, and numerous migratory bird species. Irregular chemical discharge from a compromised treatment plant alters water pH and dissolved oxygen, stressing fish and invertebrate populations. Even short-duration contamination events can disrupt spawning cycles for sensitive species.', bodyPlain: 'The river near Arkansas City is home to fish, water birds, and insects that all depend on clean, balanced water. If the water plant releases incorrectly treated water — even just for a few hours — it can change the chemistry of the river enough to cause fish kills and disrupt the insects that birds and fish eat. Spawning season is especially vulnerable: disturbing the water at the wrong time can wipe out a whole generation of fish.', facts: [['Local Watershed','Arkansas River, Cowley County'],['Sensitive Species','Paddlefish, catfish, migratory waterfowl'],['Key Risk','pH and dissolved oxygen disruption'],['Spawning','Even brief contamination can devastate seasonal reproduction']] }
+    }
+  }
+};
+
+let currentAttack = null;
+let simRunning = false;
+let simTimeout = null;
+let simTimeouts = [];
+
+
+
+function onAttackSelect() {
+  const val = document.getElementById('attack-select').value;
+  const desc = document.getElementById('attack-desc');
+  const runBtn = document.getElementById('run-btn');
+  if (val && attackData[val]) {
+    const plain = document.body.classList.contains('plain-mode');
+    desc.textContent = (plain && attackData[val].descPlain) ? attackData[val].descPlain : attackData[val].desc;
+    runBtn.disabled = false;
+    currentAttack = val;
+    if (ESP_ATTACK[val]) sendESP32(ESP_ATTACK[val]);
+  } else {
+    desc.textContent = '';
+    runBtn.disabled = true;
+    currentAttack = null;
+  }
+  resetSimulation();
+}
+
+function setLED(zone, state) {
+  const el = document.getElementById('led-' + zone);
+  if (!el) return;
+  el.className = '';
+  el.classList.add('led-' + zone);
+  if (state === 'off') el.classList.add('led-off');
+  else if (state === 'blue') el.classList.add('led-blue');
+  else if (state === 'red') el.classList.add('led-red', 'led-pulse');
+  else if (state === 'flash') el.classList.add('led-blue', 'led-flash');
+  syncLEDToESP32(zone, state);
+}
+
+function resetLEDs() {
+  ['facility','river','vegetation','city','animals'].forEach(z => {
+    const el = document.getElementById('led-' + z);
+    if (!el) return;
+    el.removeAttribute('class');
+    el.setAttribute('class', 'led-' + z + ' led-off');
+    el.style.opacity = '';
+    el.style.filter = '';
+    el.style.animation = '';
+  });
+}
+
+function resetSimulation() {
+  // Kill all pending timeouts first
+  simTimeouts.forEach(t => clearTimeout(t));
+  simTimeouts = [];
+  simRunning = false;
+  // Force all LEDs off
+  resetLEDs();
+  sendESP32('R');
+  const statusDiv = document.getElementById('sim-status');
+  if (statusDiv) statusDiv.innerHTML = `<div class="sim-status-title">Simulation Log</div><div class="status-line" id="step-0"><span class="status-dot"></span>Awaiting attack selection...</div>`;
+  const runBtn = document.getElementById('run-btn');
+  if (runBtn) runBtn.disabled = !currentAttack;
+}
+function runSimulation() {
+  if (!currentAttack || simRunning) return;
+  simRunning = true;
+  resetLEDs();
+  sendESP32('S');
+  // Small delay so ESP32 processes S before receiving LED command
+  setTimeout(() => { sendESP32('L:0:3'); }, 100);
+
+  const data = attackData[currentAttack];
+  const statusDiv = document.getElementById('sim-status');
+  statusDiv.innerHTML = `<div class="sim-status-title">Simulation Log: ${document.getElementById('attack-select').options[document.getElementById('attack-select').selectedIndex].text.split('(')[0].trim()}</div>`;
+
+  // Build all steps first
+  data.steps.forEach((step, i) => {
+    const div = document.createElement('div');
+    div.className = 'status-line';
+    div.id = 'sim-step-' + i;
+    div.innerHTML = `<span class="status-dot"></span>${step.text}`;
+    statusDiv.appendChild(div);
+  });
+
+  // Add ESP32 note
+  const noteDiv = document.createElement('div');
+  noteDiv.className = 'status-line';
+  noteDiv.style.marginTop = '0.5rem';
+  noteDiv.innerHTML = `<span class="status-dot"></span><span style="color:var(--safe);font-size:0.7em;">→ ESP32 LEDs mirroring progression...</span>`;
+  statusDiv.appendChild(noteDiv);
+
+  let cumDelay = 800;
+
+  data.steps.forEach((step, i) => {
+    const delay = cumDelay;
+    cumDelay += step.delay;
+
+    simTimeouts.push(setTimeout(() => {
+      if (!simRunning) return;
+      // Update step statuses
+      for (let j = 0; j < i; j++) {
+        const el = document.getElementById('sim-step-' + j);
+        if (el) { el.className = 'status-line done-step'; }
+      }
+      const curEl = document.getElementById('sim-step-' + i);
+      if (curEl) { curEl.className = 'status-line active-step'; }
+
+      // Set LEDs
+      ['facility','river','vegetation','city','animals'].forEach(z => {
+        if (step.leds[z]) setLED(z, step.leds[z]);
+        else setLED(z, 'off');
+      });
+    }, delay));
+  });
+
+  // Final state
+  simTimeouts.push(setTimeout(() => {
+    if (!simRunning) return;
+    simRunning = false;
+    document.querySelectorAll('[id^="sim-step-"]').forEach(el => {
+      el.className = 'status-line done-step';
+    });
+    // Add completion message
+    const completeDiv = document.createElement('div');
+    completeDiv.className = 'status-line';
+    completeDiv.style.color = 'var(--danger)';
+    completeDiv.style.marginTop = '0.5rem';
+    completeDiv.innerHTML = `<span class="status-dot" style="background:var(--danger)"></span>SIMULATION COMPLETE — Press buttons to explore environmental impacts`;
+    statusDiv.appendChild(completeDiv);
+    // Re-enable run button so user can run again
+    const runBtn = document.getElementById('run-btn');
+    if (runBtn) runBtn.disabled = false;
+  }, cumDelay + 200));
+}
+
+// =====================
+// IMPACT POPUPS
+// =====================
+function showImpact(zone) {
+  if (!currentAttack || !attackData[currentAttack]) return;
+  const data = attackData[currentAttack].impacts[zone];
+  if (!data) return;
+
+  // Highlight the zone LED — clear all first, then light only this zone
+  resetLEDs();
+  sendESP32('R');
+  setTimeout(() => {
+    setLED(zone === 'water' ? 'river' : zone === 'vegetation' ? 'vegetation' : zone === 'city' ? 'city' : 'animals', 'red');
+  }, 80);
+
+  const colors = { water: '#00a8e8', vegetation: '#00c853', city: '#ff2d2d', wildlife: '#ff8c00' };
+  const color = colors[zone] || '#00a8e8';
+
+  document.getElementById('impact-accent').style.background = color;
+  document.getElementById('impact-label').textContent = `// ${data.label}`;
+  document.getElementById('impact-title').textContent = data.title;
+  const plain = document.body.classList.contains('plain-mode');
+  document.getElementById('impact-body').textContent = (plain && data.bodyPlain) ? data.bodyPlain : data.body;
+
+  const factsEl = document.getElementById('impact-facts');
+  factsEl.innerHTML = data.facts.map(([k,v]) =>
+    `<div class="impact-fact"><strong>${k}:</strong> ${v}</div>`
+  ).join('');
+
+  document.getElementById('impact-popup').classList.add('show');
+}
+
+function closeImpact() {
+  document.getElementById('impact-popup').classList.remove('show');
+}
+
+// =====================
+// WEB SERIAL — ESP32
+// =====================
+let espPort = null;
+let espWriter = null;
+
+async function connectESP32() {
+  const btn = document.getElementById('esp32-connect-btn');
+  const dot = document.getElementById('esp32-dot');
+  const status = document.getElementById('esp32-status');
+  const noSerial = document.getElementById('esp32-no-serial');
+
+  if (!('serial' in navigator)) {
+    noSerial.style.display = 'inline';
+    btn.style.display = 'none';
+    return;
+  }
+
+  // If already connected, disconnect
+  if (espPort) {
+    try {
+      if (espWriter) { espWriter.releaseLock(); espWriter = null; }
+      await espPort.close();
+    } catch(e) {}
+    espPort = null;
+    dot.style.background = 'var(--border)';
+    dot.style.animation = '';
+    status.textContent = 'ESP32 DISCONNECTED — Physical LEDs inactive';
+    status.style.color = 'var(--text-dim)';
+    btn.textContent = '⚡ Connect ESP32';
+    return;
+  }
+
+  try {
+    btn.textContent = 'Connecting...';
+    btn.disabled = true;
+    espPort = await navigator.serial.requestPort();
+    await espPort.open({ baudRate: 115200 });
+    const encoder = new TextEncoderStream();
+    encoder.readable.pipeTo(espPort.writable);
+    espWriter = encoder.writable.getWriter();
+
+    dot.style.background = 'var(--safe)';
+    dot.style.animation = 'pulse-dot 2s infinite';
+    status.textContent = 'ESP32 CONNECTED — Physical LEDs mirroring simulation';
+    status.style.color = 'var(--safe)';
+    btn.textContent = '✕ Disconnect';
+    btn.disabled = false;
+
+    // Send reset on connect
+    await sendESP32('R');
+  } catch(e) {
+    espPort = null;
+    dot.style.background = 'var(--danger)';
+    status.textContent = 'CONNECTION FAILED — ' + (e.message || 'Port unavailable');
+    status.style.color = 'var(--danger)';
+    btn.textContent = '⚡ Connect ESP32';
+    btn.disabled = false;
+    setTimeout(() => {
+      dot.style.background = 'var(--border)';
+      status.textContent = 'ESP32 NOT CONNECTED — Physical LEDs inactive';
+      status.style.color = 'var(--text-dim)';
+    }, 3000);
+  }
+}
+
+async function sendESP32(cmd) {
+  if (!espWriter) return;
+  try {
+    await espWriter.write(cmd + '\n');
+  } catch(e) {
+    // Port may have been disconnected
+    espWriter = null; espPort = null;
+    const dot = document.getElementById('esp32-dot');
+    const status = document.getElementById('esp32-status');
+    const btn = document.getElementById('esp32-connect-btn');
+    if (dot) { dot.style.background = 'var(--border)'; dot.style.animation = ''; }
+    if (status) { status.textContent = 'ESP32 DISCONNECTED — Physical LEDs inactive'; status.style.color = 'var(--text-dim)'; }
+    if (btn) { btn.textContent = '⚡ Connect ESP32'; btn.disabled = false; }
+  }
+}
+
+// Map LED zone + state to ESP32 serial command
+// Protocol: "L:<zone_index>:<state>\n"
+// Zones: 0=facility, 1=river, 2=vegetation, 3=city, 4=animals
+// States: 0=off, 1=blue, 2=red, 3=flash
+const ESP_ZONE = { facility: 0, river: 1, vegetation: 2, city: 3, animals: 4 };
+const ESP_STATE = { off: 0, blue: 1, red: 2, flash: 3 };
+
+function syncLEDToESP32(zone, state) {
+  const z = ESP_ZONE[zone];
+  const s = ESP_STATE[state] !== undefined ? ESP_STATE[state] : 0;
+  if (z !== undefined) sendESP32(`L:${z}:${s}`);
+}
+
+// Attack select: send attack code to ESP32 (A=oldsmar,B=aliquippa,C=muleshoe,D=arkansas)
+const ESP_ATTACK = { oldsmar: 'A', aliquippa: 'B', muleshoe: 'C', arkansas: 'D' };
+
+// Impact button: send zone to ESP32 (1=water,2=veg,3=city,4=wildlife)
+const ESP_IMPACT = { water: '1', vegetation: '2', city: '3', wildlife: '4' };
+
+
+function copyText(btn) {
+  const template = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(template).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    btn.style.background = 'var(--safe)';
+    btn.style.color = 'var(--bg)';
+    btn.style.borderColor = 'var(--safe)';
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  });
+}
+
+// =====================
+// NEAR YOU, STATE FILTER
+// =====================
+const stateIncidents = {
+  FL: { ids: ["oldsmar"], message: "Florida match: The 2021 Oldsmar attack happened just 15 miles from Tampa. An attacker tried to raise sodium hydroxide to 111x the safe limit for 15,000 residents." },
+  PA: { ids: ["aliquippa","cyberav3ngers"], message: "Pennsylvania match: The 2023 Aliquippa attack hit Beaver County (~25 miles from Pittsburgh). Iranian-linked hackers also targeted other PA water systems in the same campaign." },
+  TX: { ids: ["muleshoe"], message: "Texas match: In January 2024, multiple Texas water utilities were targeted at once. Muleshoe had a tank overflow for 30-45 minutes. North Texas Municipal Water District also had 33,000 files stolen." },
+  ME: { ids: ["maine"], message: "Maine match: In 2021, a wastewater facility in Limestone, ME was hit with ZuCaNo ransomware and forced into manual operations." },
+  IN: { ids: ["tipton"], message: "Indiana match: In April 2024, the Tipton Wastewater Treatment Plant was attacked by the Cyber Army of Russia and forced into manual control." },
+  KS: { ids: ["arkansas"], message: "Kansas match: Arkansas City had a cyber incident at its water treatment facility in September 2024, requiring a full switch to manual operations." },
+  OH: { ids: [], message: "Ohio: No major incidents in our database yet, but 70% of U.S. water systems have alarming vulnerabilities (EPA). Check your local utility Consumer Confidence Report." },
+  other: { ids: [], message: "Even if your state is not listed, 70% of U.S. water systems have alarming cyber vulnerabilities per the EPA. Your local water system may be at risk." }
+};
+
+function filterByState(state) {
+  const resultBox = document.getElementById('near-you-result');
+  if (!state) { resultBox.style.display = 'none'; renderIncidents('all'); return; }
+  const data = stateIncidents[state];
+  if (!data) return;
+  resultBox.textContent = data.message;
+  resultBox.style.display = 'block';
+  resultBox.style.color = 'var(--text)';
+  resultBox.style.fontWeight = '500';
+  renderIncidents('all');
+  if (data.ids.length > 0) {
+    setTimeout(() => {
+      data.ids.forEach(id => {
+        const card = document.querySelector('.incident-card[data-id="' + id + '"]');
+        if (card) {
+          card.style.outline = '3px solid var(--water)';
+          card.style.outlineOffset = '3px';
+          if (data.ids.indexOf(id) === 0) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }, 100);
+  }
+}
+</script>
+
+<!-- ===== SOURCES FOOTER ===== -->
+<footer id="site-footer" style="background:var(--surface);border-top:2px solid var(--border);padding:2.5rem 2rem;margin-top:0;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="font-family:var(--cond);font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-dim);margin-bottom:1.25rem;">Sources &amp; References</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.6rem 2rem;">
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">70% vulnerability stat</strong>, U.S. EPA inspections, 2023–2024 reporting. <em>epa.gov/waterresilience</em></div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">400+ exposed HMI interfaces</strong>, CISA advisory, 2024. <em>cisa.gov/news-events/alerts</em></div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Oldsmar, FL (2021)</strong>, Pinellas County Sheriff's Office report; CISA Alert AA21-042A</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Aliquippa, PA (2023)</strong>, CISA/FBI/EPA joint advisory, Dec 2023. <em>cisa.gov</em></div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Muleshoe, TX (2024)</strong>, Reuters; Texas Commission on Environmental Quality, Jan 2024</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Bremanger Dam (2025)</strong>, Norwegian National Security Authority (NSM) confirmed statement, Apr 2025</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">County Mayo, Ireland (2023)</strong>, RTÉ News; Unitronics PLC advisory, CISA Dec 2023</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">North TX Water District (2023)</strong>, Ransomware filing; reported by Dallas Morning News</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Limestone, ME (2021)</strong>, Maine Office of Information Technology incident report</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Israel chlorine attack (2020)</strong>, Israel National Cyber Directorate; reported by Haaretz</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Stuxnet (2010)</strong>, Langner Communications analysis; confirmed by U.S./Israeli officials</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">CyberAv3ngers (2023)</strong>, CISA/FBI/EPA joint advisory; BeyondTrust threat advisory "Operation Epic Fury"</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Tipton, IN (2024)</strong>, Stormshield threat report; reported by industrial cybersecurity media</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Colonial Pipeline (2021)</strong>, FBI statement; U.S. DOJ recovery announcement; DHS emergency declaration</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Ukraine Power Grid (2015)</strong>, SANS ICS analysis; Dragos/E-ISAC joint report; confirmed by ESET</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">Denmark Energy (2023)</strong>, SektorCERT Denmark report; CVE-2023-28771 Zyxel advisory</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">SF Bay Area (2021)</strong>, Stormshield report; EPA Water Sector Cybersecurity briefing 2021</div>
+      <div style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;"><strong style="color:var(--text);">General background</strong>, WaterISAC Annual Report 2023; Georgetown Law Cybersecurity Law Review</div>
+    </div>
+    <div style="margin-top:1.25rem;font-size:0.72rem;color:var(--text-dim);font-family:var(--mono);">Built at MakeOHI/O 2026, PIT Challenge: Tech for Change · All incident data sourced from public government advisories, law enforcement reports, and credentialed journalism.</div>
+  </div>
+</footer>
+</body>
+</html>
